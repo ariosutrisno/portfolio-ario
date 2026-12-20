@@ -1,0 +1,22 @@
+# Pratinjau Docker
+
+Jalankan dari root repository di CMD. Gunakan Flutter lokal dan Docker Desktop yang sudah aktif.
+
+```cmd
+docker compose -f Docker\compose.yaml config -q
+Docker\run.cmd
+docker compose -f Docker\compose.yaml ps
+docker compose -f Docker\compose.yaml exec -T app nginx -t
+curl.exe -I http://localhost:8080/
+```
+
+Skrip membangun Flutter dari `Docker/portfolio` dengan base href `/`. Hasil di `Docker/dist` disalin ke image Nginx stable. Docker tidak menerima source Dart dalam build context. Tidak ada database atau volume yang diperlukan. Akses dibatasi ke komputer lokal. Gunakan `set PORT=8081` sebelum menjalankan skrip bila port 8080 terpakai.
+
+Setelah mengedit konten atau aset, ulangi `Docker\run.cmd`. Untuk build image tanpa cache setelah hasil Flutter siap, jalankan perintah berikut.
+
+```cmd
+docker compose -f Docker\compose.yaml build --no-cache
+docker compose -f Docker\compose.yaml up -d --wait
+```
+
+Untuk menghentikannya, jalankan `docker compose -f Docker\compose.yaml down`. Jika container tidak sehat, periksa `docker compose -f Docker\compose.yaml logs app` dan keberadaan `Docker/dist/index.html`.

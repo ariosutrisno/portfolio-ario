@@ -1,66 +1,58 @@
-# 🌐 Ario Sutrisno — Interactive Portfolio
+# Portofolio Ario Sutrisno
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-brightgreen?style=for-the-badge&logo=github)](https://ariosutrisno.github.io/portfolio-ario/)
+Aplikasi Flutter Web satu halaman tentang pengembangan aplikasi dan analisis data penerbangan. Data disimpan dalam Dart. Tidak ada server aplikasi, akun, formulir, atau database. Docker hanya menyajikan hasil build statis.
 
-Aplikasi portfolio digital interaktif berbasis **Flutter Web & Multiplatform**. Menggabungkan pengalaman operasional maskapai Garuda Indonesia dengan pengembangan perangkat lunak modern, UI responsif, dan kurikulum vitae interaktif.
+## Menjalankan di Windows
 
----
+Buka CMD di root repo. Gunakan Flutter stable 3.50.3 dan Dart 3.14.3 yang menyertainya, Git, dan Chrome. Sesuaikan lokasi repo jika berbeda.
 
-
-## ⚙️ Cara Kerja Aplikasi
-
-Aplikasi ini dibangun menggunakan arsitektur modular Flutter dengan prinsip desain token dan *fluid responsiveness*:
-
-1. **Sistem Responsif Adaptif (All-Device Ready)**
-   - Menggunakan kalkulasi piksel logis yang dikelompokkan ke 6 tingkatan breakpoint (`tiny` 320px, `compact` 680px, `medium` 1000px, `expanded` 1240px, `large` 1440px, `ultraWide` 2560px+).
-   - Menyesuaikan tata letak grid, ukuran tipografi (*fluid scale*), gutter, dan navigasi (Header desktop ↔ Mobile drawer) secara otomatis tanpa jeda render.
-   - Presisi di semua perangkat: HP Android kecil, iPhone (SE/Pro/Max), iPad/Tablet, Laptop, Monitor Full HD hingga Ultra-wide 4K.
-
-2. **Navigasi & State Management**
-   - **One-Page Navigation**: Menggunakan `Scrollable.ensureVisible` dengan animasi kurva halus (`easeInOutCubic`) untuk melompat antar seksi (Work, Expertise, Journey, About, Contact).
-   - **Sub-pages**: Routing mulus ke halaman **Case Study** dan **Curriculum Vitae (Clean White-Paper Mode)**.
-
-3. **Design System Mandiri**
-   - Warna, gradasi, tipografi (DM Sans & Manrope), bayangan, dan radius terpusat di `lib/portofolio/core/theme/`.
-   - Mengadopsi kontras tinggi, anti-glare, dan aksen warna hidup yang nyaman di mata pembaca.
-
----
-
-## 🚀 Panduan Menjalankan di Lokal (Local Development)
-
-### 1. Prasyarat
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (versi 3.24 atau lebih baru)
-- Browser Chrome / Edge atau Emulator Android/iOS
-
-### 2. Langkah Instalasi & Menjalankan
-
-```sh
-# 1. Clone repository
-git clone https://github.com/ariosutrisno/portfolio-ario.git
-cd portfolio-ario/portfolio
-
-# 2. Ambil dependensi
-flutter pub get
-
-# 3. Validasi kode
-dart analyze lib/portofolio
-flutter test
-
-# 4. Jalankan aplikasi di browser (Hot Reload aktif)
+```cmd
+cd /d C:\xampp\htdocs\portfolio-ario
+cd Docker\portfolio
+flutter doctor -v
+flutter pub get --enforce-lockfile
 flutter run -d chrome
 ```
 
----
+Untuk meninjau build release di [localhost](http://localhost:8080), aktifkan Docker Desktop dengan Linux containers lalu jalankan dari **root repo**.
 
-## 📦 Build & Deployment (GitHub Pages)
-
-Aplikasi ini sudah terintegrasi dengan **GitHub Actions** (`.github/workflows/deploy.yml`) untuk build dan deploy otomatis ke GitHub Pages saat push ke branch `main`.
-
-Untuk melakukan build manual:
-
-```sh
-cd portfolio
-flutter build web --release --base-href "/portfolio-ario/"
+```cmd
+Docker\run.cmd
 ```
 
-Hasil build bundle produksi akan berada di folder `portfolio/build/web/`.
+Ulangi setelah mengubah aplikasi. Perintah untuk menghentikan pratinjau hanya berlaku untuk project ini.
+
+```cmd
+docker compose -f Docker\compose.yaml down
+```
+
+Lihat [panduan aplikasi](Docker/portfolio/README.md) untuk mengubah profil, aset, proyek, dan tema. Lihat [panduan Docker](Docker/README.md) untuk mengganti port dan memeriksa Nginx.
+
+## Pemeriksaan dan build
+
+Jalankan dari `Docker\portfolio`.
+
+```cmd
+flutter pub outdated
+flutter pub deps
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --fatal-infos
+dart analyze --fatal-infos
+flutter test
+flutter build web --release --no-web-resources-cdn --base-href "/portfolio-ario/"
+```
+
+Output Pages ada di `Docker/portfolio/build/web`. Untuk server yang menggunakan root domain, ganti base href dengan `/`. Pada Android, gunakan SDK dan lisensi yang lolos `flutter doctor` lalu jalankan `flutter build apk --debug`. APK debug hanya untuk pengujian lokal.
+
+## GitHub Pages
+
+[Alamat produksi](https://ariosutrisno.github.io/portfolio-ario/) menggunakan branch `main`. Pastikan Settings → Pages → Source di GitHub memakai GitHub Actions. [Workflow](.github/workflows/deploy.yml) memeriksa lockfile, analyzer dan tes lalu membangun serta mengunggah website. Base href mengikuti konfigurasi Pages. Perubahan di `Docker/portfolio/**` atau workflow yang masuk ke `main` memicu publikasi otomatis. Jalankan workflow manual hanya sesudah mendapat persetujuan rilis.
+
+Tinjau diff, termasuk file baru yang belum dilacak. Jika repo baru dipindahkan dari `portfolio/` ke `Docker/portfolio/`, pastikan kedua sisi perpindahan ikut dalam rilis. Jangan mengunggah `dist`, `build`, kredensial atau dokumentasi internal.
+
+## Jika ada kendala
+
+- Jika versi SDK berbeda, cocokkan dengan workflow sebelum memperbarui lockfile.
+- Jika gambar atau CV tidak muncul, periksa huruf besar, ekstensi dan deklarasi aset, lalu build ulang. Periksa base href jika hanya gagal di Pages.
+- Jika browser masih menampilkan versi lama, muat ulang tanpa cache. Jika tema tidak tersimpan, periksa izin penyimpanan situs.
+- Build Windows desktop memerlukan Visual Studio dengan Desktop development with C++. Flutter Web dapat dijalankan melalui Chrome.
