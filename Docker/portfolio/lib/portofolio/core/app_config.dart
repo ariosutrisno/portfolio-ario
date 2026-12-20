@@ -8,6 +8,11 @@ abstract final class AppConfig {
   static const department = 'Operation Control Centre';
   static const education = 'D4 Teknik Informatika';
   static const school = 'Politeknik Negeri Jakarta';
+  static const internship = (
+    company: 'PT Alan Mediatech',
+    role: 'Backend Developer',
+    task: 'Mengembangkan sisi server untuk proyek website.',
+  );
   static const linkedInUrl = 'https://id.linkedin.com/in/ario-sutrisno';
   static const githubUrl = 'https://github.com/ariosutrisno';
   static const whatsapp = '';

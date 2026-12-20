@@ -1,108 +1,155 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_config.dart';
-import '../../core/bio_config.dart';
-import '../../core/design_system.dart';
-import '../../core/site.dart';
 import '../case_study/case_study_data.dart';
+import 'document_view.dart';
 
 class ResumePage extends StatelessWidget {
   const ResumePage({super.key});
+
+  static final _projects = [
+    (
+      title: CaseStudies.digitalRamp.title,
+      description:
+          'Aplikasi Android, iOS, dan web untuk mencatat pemeriksaan di ramp.',
+    ),
+    (
+      title: CaseStudies.fsms.title,
+      description:
+          'Website untuk mengelola pelatihan Ground Staff di berbagai station.',
+    ),
+    (
+      title: 'Analisis Data Penerbangan',
+      description: 'Rekap data produksi dan jam terbang pilot menggunakan Microsoft Excel.',
+    ),
+  ];
+
   @override
-  Widget build(BuildContext context) {
-    final cv = Contacts.cv(MediaLibrary.of(context));
-    Widget heading(String label) => Padding(
-      padding: const EdgeInsets.only(top: 30, bottom: 10),
-      child: Semantics(
-        header: true,
-        child: Text(label, style: context.fonts.headlineSmall),
-      ),
-    );
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 820),
-            child: Column(
+  Widget build(BuildContext context) => DocumentView(
+    style: DocumentStyle.resume,
+    content: (layout) {
+      final job = AppConfig.current;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _section(layout, 'RESUME'),
+          layout.gap(10),
+          layout.identity(),
+          layout.gap(38),
+          _section(layout, 'PENGALAMAN'),
+          layout.gap(16),
+          Text(
+            AppConfig.workplace,
+            style: layout.font(37, minimum: 21, weight: FontWeight.w900),
+          ),
+          layout.gap(4),
+          Wrap(
+            spacing: layout.px(20),
+            runSpacing: 4,
+            children: [
+              Text(job.unit, style: layout.font(27)),
+              if (!layout.compact) Text('/', style: layout.font(27)),
+              Text(job.period, style: layout.font(27)),
+            ],
+          ),
+          layout.gap(11),
+          Text(
+            'Saya mengembangkan aplikasi web dan seluler serta mengolah data penerbangan untuk laporan internal dan eksternal.',
+            style: layout.font(27),
+          ),
+          layout.gap(38),
+          _section(layout, 'PROYEK PILIHAN'),
+          for (final (index, project) in _projects.indexed) ...[
+            layout.gap(index == 0 ? 21 : 26),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    BackButton(onPressed: () => Navigator.maybePop(context)),
-                    Expanded(
-                      child: Text('Resume', style: context.fonts.titleLarge),
+                SizedBox(
+                  width: layout.px(86).clamp(42, 86),
+                  child: Text(
+                    (index + 1).toString().padLeft(2, '0'),
+                    style: layout.font(
+                      47,
+                      minimum: 24,
+                      color: layout.style.accent,
+                      weight: FontWeight.w900,
                     ),
-                  ],
+                  ),
                 ),
-                const Divider(),
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.all(context.isCompact ? 18 : 36),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        left: BorderSide(color: Color(0xffc6d7e4), width: 2),
+                      ),
+                    ),
+                    padding: EdgeInsets.only(left: layout.px(28).clamp(12, 28)),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          BioConfig.name,
-                          style: context.fonts.headlineLarge,
+                        layout.heading(
+                          project.title,
+                          layout.font(31, minimum: 18, weight: FontWeight.w900),
                         ),
-                        Text(
-                          AppConfig.publicRole,
-                          style: context.fonts.titleLarge,
-                        ),
-                        heading('Profil'),
-                        Text(AppConfig.intro),
-                        heading('Pengalaman'),
-                        for (final job in AppConfig.positions) ...[
-                          Text(job.role, style: context.fonts.titleLarge),
-                          Text('${job.company}\n${job.unit} · ${job.period}'),
-                          for (final task in job.tasks) Text('• $task'),
-                        ],
-                        heading('Pendidikan'),
-                        const Text(
-                          '${AppConfig.education} · ${AppConfig.school}',
-                        ),
-                        heading('Proyek pilihan'),
-                        for (final project in CaseStudies.selected) ...[
-                          const SizedBox(height: 12),
-                          Text(project.title, style: context.fonts.titleLarge),
-                          Text(project.summary),
-                        ],
-                        heading('Keahlian'),
-                        Wrap(
-                          spacing: 14,
-                          runSpacing: 6,
-                          children: [
-                            for (final skill in AppConfig.skills.values.expand(
-                              (list) => list,
-                            ))
-                              Text(skill),
-                          ],
-                        ),
-                        heading('Kontak'),
-                        const Text(BioConfig.location),
-                        for (final item in Contacts.links().entries)
-                          TextButton(
-                            onPressed: () => Contacts.open(context, item.value),
-                            child: Text(
-                              item.key == 'Kirim Email'
-                                  ? BioConfig.email
-                                  : item.key,
-                            ),
-                          ),
-                        if (cv != null)
-                          FilledButton(
-                            onPressed: () =>
-                                Contacts.open(context, cv, download: true),
-                            child: const Text('Unduh CV'),
-                          ),
+                        layout.gap(3),
+                        Text(project.description, style: layout.font(22)),
                       ],
                     ),
                   ),
                 ),
               ],
             ),
+          ],
+          layout.gap(48),
+          _section(layout, 'KEAHLIAN UTAMA'),
+          layout.gap(18),
+          Text(
+            'Flutter   •   Laravel   •   Bun.js   •   MySQL   •   REST API   •   Excel',
+            style: layout.font(28, minimum: 16, height: 1.45),
+          ),
+          layout.gap(42),
+          const _LightRule(),
+          layout.gap(26),
+          layout.github(context),
+          layout.gap(70),
+        ],
+      );
+    },
+  );
+
+  Widget _section(DocumentLayout layout, String title) => Row(
+    children: [
+      ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: layout.available - 2 * layout.margin - 40,
+        ),
+        child: layout.heading(
+          title,
+          layout.font(
+            31,
+            minimum: 17,
+            weight: FontWeight.w900,
+            tracking: 2,
+            color: layout.style.accent,
           ),
         ),
       ),
-    );
-  }
+      const SizedBox(width: 14),
+      const Expanded(child: _LightRule()),
+    ],
+  );
+}
+
+class _LightRule extends StatelessWidget {
+  const _LightRule();
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 2,
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        colors: [Color(0xffb6c6d5), Colors.white, Color(0xffbdc9d7)],
+        stops: [0, .85, 1],
+      ),
+    ),
+  );
 }

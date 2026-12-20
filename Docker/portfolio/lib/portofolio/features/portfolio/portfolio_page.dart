@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_config.dart';
 import '../../core/design_system.dart';
 import '../../core/site.dart';
+import '../resume/cv_page.dart';
 import '../resume/resume_page.dart';
 import 'profile_sections.dart';
 import 'work_section.dart';
@@ -79,6 +80,11 @@ class _PortfolioPageState extends State<PortfolioPage> {
   void _resume() =>
       Navigator.of(context)
           .push(MaterialPageRoute<void>(builder: (_) => const ResumePage()));
+
+  void _cv() =>
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const CvPage()));
+
   void _closeThen(VoidCallback action) {
     _afterMenu = action;
     _scaffold.currentState?.closeEndDrawer();
@@ -131,6 +137,10 @@ class _PortfolioPageState extends State<PortfolioPage> {
                 onPressed: () => _closeThen(_resume),
                 child: const Text('Resume'),
               ),
+              FilledButton(
+                onPressed: () => _closeThen(_cv),
+                child: const Text('CV'),
+              ),
               if (cv != null)
                 FilledButton(
                   onPressed: () => Contacts.open(context, cv, download: true),
@@ -143,7 +153,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
       body: SafeArea(
         child: Column(
           children: [
-            _header(context, cv),
+            _header(context),
             Expanded(
               child: SingleChildScrollView(
                 controller: _controller,
@@ -190,16 +200,14 @@ class _PortfolioPageState extends State<PortfolioPage> {
       ),
     ),
   );
-  Widget _header(BuildContext context, Uri? cv) => DecoratedBox(
+  Widget _header(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       border: Border(bottom: BorderSide(color: context.colors.outlineVariant)),
     ),
     child: AppShell(
       child: LayoutBuilder(
         builder: (context, box) {
-          final wide =
-              box.maxWidth >=
-              (cv == null ? 1030 : 1150) * context.scale.clamp(1, 2);
+          final wide = box.maxWidth >= 1110 * context.scale;
           return SizedBox(
             height: context.navigationHeight,
             child: Row(
@@ -272,17 +280,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
                 ),
                 if (wide) ...[
                   const SizedBox(width: 10),
-                  if (cv != null)
-                    FilledButton(
-                      onPressed: () =>
-                          Contacts.open(context, cv, download: true),
-                      child: const Text('Unduh CV'),
-                    )
-                  else
-                    OutlinedButton(
-                      onPressed: _resume,
-                      child: const Text('Resume'),
-                    ),
+                  OutlinedButton(
+                    onPressed: _resume,
+                    child: const Text('Resume'),
+                  ),
+                  const SizedBox(width: 10),
+                  FilledButton(onPressed: _cv, child: const Text('CV')),
                 ] else
                   IconButton(
                     tooltip: 'Buka menu',
@@ -322,6 +325,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   child: Text(section.label),
                 ),
               TextButton(onPressed: _resume, child: const Text('Resume')),
+              TextButton(onPressed: _cv, child: const Text('CV')),
             ],
           ),
           const SizedBox(height: 18),

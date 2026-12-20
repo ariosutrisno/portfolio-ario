@@ -196,9 +196,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Profil'), findsOneWidget);
-      expect(find.text('Keahlian'), findsOneWidget);
-      expect(find.text('Microsoft Office'), findsOneWidget);
+      expect(find.text('PROYEK PILIHAN'), findsOneWidget);
+      expect(find.text('KEAHLIAN UTAMA'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Buka menu'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

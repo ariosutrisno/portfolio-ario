@@ -37,12 +37,21 @@ Gunakan pola `<slug>-01.webp` untuk proyek lain. Slug saat ini adalah `fsms`, `d
 
 Jalankan `flutter pub get` dan mulai ulang aplikasi atau build ulang setelah menambah file. Periksa foto, galeri, dan unduhan pada host yang benar. Tautan CV native mengarah ke versi publik di GitHub Pages, sehingga file perlu tersedia di sana saat rilis.
 
+## Resume dan CV
+
+Tombol **Resume** dan **CV** membuka dua halaman Flutter. Keduanya tersedia di navigasi, menu ponsel dan footer. Jika PDF sudah ditambahkan, ikon **Unduh CV** muncul di halaman CV.
+
+- Ubah ringkasan proyek di `features/resume/resume_page.dart` dan rincian CV di `features/resume/cv_page.dart`. Data magang ada di `AppConfig.internship`.
+- Foto bagian atas menggunakan `assets/resume.png` dan `assets/cv.png` dengan lebar acuan 1055 px. Tampilan memakai 355 px teratas untuk Resume dan 343 px teratas untuk CV. Teks dan tata letak dibuat di Flutter.
+- File PNG utuh ikut dalam build. Gunakan hanya gambar yang seluruh isinya boleh dipublikasikan. Foto pengganti boleh berupa potongan horizontal dengan rasio sesuai ukuran di atas.
+
 ## Meninjau tampilan
 
 Untuk menghasilkan pratinjau PNG dari widget Flutter di folder sementara Windows, jalankan dari direktori ini.
 
 ```cmd
 flutter test --dart-define=PREVIEW=true test/preview_test.dart
+flutter test --dart-define=PREVIEW=true test/document_test.dart
 ```
 
 Periksa file `%TEMP%\ario-*.png`. Uji juga di browser dengan keyboard, zoom, perubahan ukuran, tema, serta pembaca layar. Pratinjau widget hanya memeriksa hasil rendering Flutter.

@@ -66,9 +66,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Profil'), findsOneWidget);
+      expect(find.text('PENGALAMAN'), findsOneWidget);
       expect(find.text('FSMS (FOO Station Management System)'), findsOneWidget);
-      expect(find.text('Microsoft Office'), findsOneWidget);
+      expect(find.text('KEAHLIAN UTAMA'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       final scrollable = find.byType(SingleChildScrollView);
@@ -82,7 +82,7 @@ void main() {
         );
       }
 
-      expect(find.text('Kontak'), findsOneWidget);
+      expect(find.text('github.com/ariosutrisno'), findsOneWidget);
     });
   }
 }
