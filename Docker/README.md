@@ -1,5 +1,7 @@
 # Pratinjau Docker
 
+**Versi aplikasi [`1.1.0+2`](portfolio/pubspec.yaml)**
+
 Jalankan dari root repository di CMD. Gunakan Flutter lokal dan Docker Desktop yang sudah aktif.
 
 ```cmd
@@ -20,3 +22,12 @@ docker compose -f Docker\compose.yaml up -d --wait
 ```
 
 Untuk menghentikannya, jalankan `docker compose -f Docker\compose.yaml down`. Jika container tidak sehat, periksa `docker compose -f Docker\compose.yaml logs app` dan keberadaan `Docker/dist/index.html`.
+
+## Riwayat versi aplikasi
+
+| Tanggal | Versi | Perubahan di `main` |
+| --- | --- | --- |
+| 17 Agustus 2026 | `1.0.0+1` | Versi awal portofolio Flutter, dipakai hingga commit kesembilan. |
+| 21 Desember 2026 | `1.1.0+2` | Pembaruan profil, Resume, CV, dan beranda. Galeri FSMS dan Digital Ramp Checklist mendukung perbesaran gambar. |
+
+[Lihat rincian perubahan per commit](../README.md#riwayat-versi).

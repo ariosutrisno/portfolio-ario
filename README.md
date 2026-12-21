@@ -1,5 +1,7 @@
 # Portofolio Ario Sutrisno
 
+**Versi aplikasi [`1.1.0+2`](Docker/portfolio/pubspec.yaml)**
+
 Aplikasi Flutter Web satu halaman tentang pengembangan aplikasi dan analisis data penerbangan. Data disimpan dalam Dart. Tidak ada server aplikasi, akun, formulir, atau database. Docker hanya menyajikan hasil build statis.
 
 ## Menjalankan di Windows
@@ -56,3 +58,20 @@ Tinjau diff, termasuk file baru yang belum dilacak. Jika repo baru dipindahkan d
 - Jika gambar atau CV tidak muncul, periksa huruf besar, ekstensi dan deklarasi aset, lalu build ulang. Periksa base href jika hanya gagal di Pages.
 - Jika browser masih menampilkan versi lama, muat ulang tanpa cache. Jika tema tidak tersimpan, periksa izin penyimpanan situs.
 - Build Windows desktop memerlukan Visual Studio dengan Desktop development with C++. Flutter Web dapat dijalankan melalui Chrome.
+
+## Riwayat versi
+
+Branch `main` dimulai pada 17 Agustus 2026. Sembilan commit pertama memakai `1.0.0+1`. Angka setelah tanda `+` menunjukkan nomor build Flutter.
+
+| Tanggal | Versi | Commit | Perubahan |
+| --- | --- | --- | --- |
+| 2026-08-17 | `1.0.0+1` | [`b428369`](https://github.com/ariosutrisno/portfolio-ario/commit/b428369e7c48ce571b3baf17fbf8ee7dcdbfbb66) | Membuat aplikasi Flutter untuk portofolio Ario Sutrisno. |
+| 2026-08-17 | `1.0.0+1` | [`f6d06bd`](https://github.com/ariosutrisno/portfolio-ario/commit/f6d06bdcfaed9a5b3af0d40545fc334395a4c15e) | Menata footer, menambahkan ikon aplikasi, dan merapikan kode. |
+| 2026-08-17 | `1.0.0+1` | [`ffd784c`](https://github.com/ariosutrisno/portfolio-ario/commit/ffd784c1c59d4cd86b20c3bdc8e0f55efbf8ec35) | Memindahkan aplikasi ke folder `portfolio/` dan menyiapkan GitHub Pages. |
+| 2026-08-17 | `1.0.0+1` | [`9b9f0df`](https://github.com/ariosutrisno/portfolio-ario/commit/9b9f0df666029b8095212c101fa1588e6bf4e06c) | Menyederhanakan alur publikasi GitHub Pages. |
+| 2026-08-19 | `1.0.0+1` | [`14530dd`](https://github.com/ariosutrisno/portfolio-ario/commit/14530dd98880de80ca603c0608458704dac22d6d) | Memperbarui tata letak halaman portofolio. |
+| 2026-08-19 | `1.0.0+1` | [`9a98c05`](https://github.com/ariosutrisno/portfolio-ario/commit/9a98c05b38d3744f0b50371f47629d60e40d1be5) | Merapikan tampilan dan meringkas teks di halaman utama. |
+| 2026-08-19 | `1.0.0+1` | [`b5496ba`](https://github.com/ariosutrisno/portfolio-ario/commit/b5496ba738371d42d21f81adfcab28bf2ef7915c) | Memperbaiki proses build untuk publikasi web. |
+| 2026-12-21 | `1.0.0+1` | [`a71d7ed`](https://github.com/ariosutrisno/portfolio-ario/commit/a71d7ed4728e58f827c0b0fd86c5d049695af3b6) | Memindahkan aplikasi ke `Docker/portfolio/` dan memperbarui tema penerbangan. |
+| 2026-12-21 | `1.0.0+1` | [`647709e`](https://github.com/ariosutrisno/portfolio-ario/commit/647709eb7601c94397a714cf68cec0eb1acf23dc) | Menambahkan halaman Resume dan CV dengan navigasi terpisah. |
+| 2026-12-21 | `1.1.0+2` | [`0580703`](https://github.com/ariosutrisno/portfolio-ario/commit/0580703da6e3268d75971313989440ad0e993492) | Memperbarui profil, Resume, dan CV, menambahkan galeri FSMS dan Digital Ramp Checklist dengan fitur perbesar, serta merapikan beranda dan footer. |

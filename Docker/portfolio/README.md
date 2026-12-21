@@ -1,5 +1,7 @@
 # Panduan konten portfolio
 
+**Versi aplikasi [`1.1.0+2`](pubspec.yaml)**
+
 Lihat [panduan di root](../../README.md) untuk instalasi, pemeriksaan, build, dan publikasi.
 
 ## Mengubah konten
@@ -14,7 +16,7 @@ Semua path Dart di bawah relatif terhadap `lib/portofolio/`.
 | Keahlian | Edit `AppConfig.skills`. Masukkan hanya kemampuan yang bisa dijelaskan. |
 | GitHub dan LinkedIn | Isi `githubUrl` dan `linkedInUrl` dengan URL HTTPS profil. Cocokkan dengan `sameAs` pada JSON-LD. |
 | WhatsApp | Isi `whatsapp` dengan kode negara dan nomor tanpa +, spasi, atau tanda baca. Biarkan kosong untuk menyembunyikan. |
-| Proyek | Tambahkan `CaseStudyData` ke `features/case_study/case_study_data.dart` lalu daftarkan dalam `CaseStudies.selected`. Pakai slug unik, kategori yang konsisten, tujuan dan peran. Isi proses dan hasil hanya jika diketahui. Filter dan résumé mengikuti koleksi ini. |
+| Proyek | Tambahkan `CaseStudyData` ke `features/case_study/case_study_data.dart` lalu daftarkan dalam `CaseStudies.selected`. Pakai slug unik, kategori yang konsisten, tujuan dan peran. Isi `steps` sesuai pekerjaan yang dilakukan. Kolom `tools` dan `platforms` bersifat opsional. Filter, Resume, dan CV mengikuti koleksi ini. |
 | Warna dan tema | Edit `core/theme/app_colors.dart` dan `app_theme.dart`. Periksa kontras di kedua tema. Tema pertama terang. Web menyimpan pilihan dalam `ario.theme`. |
 | Typography | Ubah `core/theme/app_typography.dart` dan `app_theme.dart`. Jika mengganti font, sesuaikan file, lisensi, `pubspec.yaml` dan pemuatan font tes. |
 | Layout | Gunakan komponen dan ukuran di `core/responsive` serta `core/widgets`. Uji teks hingga 200%. |
@@ -27,21 +29,23 @@ Letakkan file langsung di `Docker/portfolio/assets/`. Folder sudah dideklarasika
 
 | Nama | Rekomendasi |
 | --- | --- |
-| `hero.webp` | Foto profesional 1120 × 980 px dengan ruang aman di sekitar wajah. |
+| `gallery/ga-flight.png` | Ilustrasi pesawat hasil generasi AI untuk latar beranda. Pertahankan rasio 5:2 dengan pesawat di kanan dan ruang gelap di kiri untuk teks. |
+| `hero.webp` | Foto pribadi opsional 1120 × 980 px dengan ruang aman di sekitar wajah. |
 | `about.webp` | Foto saat bekerja, 1280 × 800 px. |
 | `garuda.webp` | Logo berizin dengan latar transparan, sekitar 256 × 256 px. |
-| `fsms-01.webp` | Sampul FSMS, 1440 × 900 px. Tambahkan `fsms-02.webp` dan seterusnya untuk galeri. |
+| `gallery/fsms.png` | Halaman masuk FSMS dengan kolom akun kosong. |
+| `gallery/digital-ramp-checklist.png` | Halaman masuk Digital Ramp Checklist. |
 | `CV-Ario-Sutrisno.pdf` | CV publik tanpa informasi pribadi yang tidak perlu. Sesuaikan `AppConfig.cv` bila namanya berubah. |
 
-Gunakan pola `<slug>-01.webp` untuk proyek lain. Slug saat ini adalah `fsms`, `digital-ramp-checklist`, `produksi`, `cockpit`, dan `reporting`. Galeri diurutkan berdasarkan nama file. Pertahankan keterbacaan teks dan kompres gambar seperlunya. Jangan membuat file kosong. Jika aset belum ada, aplikasi memakai ilustrasi dan menyembunyikan aksi unduh.
+Simpan sampul di `gallery/<slug>.png`. Gambar tambahan mengikuti pola `<slug>-01.webp`, `<slug>-02.webp` di folder `assets/`. Slug saat ini adalah `fsms`, `digital-ramp-checklist`, `produksi`, dan `cockpit`. Sampul ditampilkan lebih dulu, diikuti gambar tambahan sesuai urutan nama file. Pertahankan keterbacaan teks dan kompres gambar seperlunya. Jangan membuat file kosong. Jika aset belum ada, aplikasi memakai ilustrasi dan menyembunyikan aksi unduh.
 
 Jalankan `flutter pub get` dan mulai ulang aplikasi atau build ulang setelah menambah file. Periksa foto, galeri, dan unduhan pada host yang benar. Tautan CV native mengarah ke versi publik di GitHub Pages, sehingga file perlu tersedia di sana saat rilis.
 
 ## Resume dan CV
 
-Tombol **Resume** dan **CV** membuka dua halaman Flutter. Keduanya tersedia di navigasi, menu ponsel dan footer. Jika PDF sudah ditambahkan, ikon **Unduh CV** muncul di halaman CV.
+Tombol **Resume** dan **CV** membuka dua halaman Flutter. Keduanya tersedia di navigasi utama dan menu ponsel. Jika PDF sudah ditambahkan, ikon **Unduh CV** muncul di halaman CV.
 
-- Ubah ringkasan proyek di `features/resume/resume_page.dart` dan rincian CV di `features/resume/cv_page.dart`. Data magang ada di `AppConfig.internship`.
+- Ubah ringkasan dan rincian proyek di `features/case_study/case_study_data.dart`. Data magang, organisasi, bahasa, dan keterampilan ada di `core/app_config.dart`. Resume menyajikan ringkasan. CV menambahkan rincian proyek, pendidikan SMA, dan pengalaman organisasi.
 - Foto bagian atas menggunakan `assets/resume.png` dan `assets/cv.png` dengan lebar acuan 1055 px. Tampilan memakai 355 px teratas untuk Resume dan 343 px teratas untuk CV. Teks dan tata letak dibuat di Flutter.
 - File PNG utuh ikut dalam build. Gunakan hanya gambar yang seluruh isinya boleh dipublikasikan. Foto pengganti boleh berupa potongan horizontal dengan rasio sesuai ukuran di atas.
 
@@ -55,3 +59,12 @@ flutter test --dart-define=PREVIEW=true test/document_test.dart
 ```
 
 Periksa file `%TEMP%\ario-*.png`. Uji juga di browser dengan keyboard, zoom, perubahan ukuran, tema, serta pembaca layar. Pratinjau widget hanya memeriksa hasil rendering Flutter.
+
+## Riwayat versi aplikasi
+
+| Tanggal | Versi | Perubahan di `main` |
+| --- | --- | --- |
+| 17 Agustus 2026 | `1.0.0+1` | Versi awal portofolio Flutter, dipakai hingga commit kesembilan. |
+| 21 Desember 2026 | `1.1.0+2` | Pembaruan profil, Resume, CV, dan beranda. Galeri FSMS dan Digital Ramp Checklist mendukung perbesaran gambar. |
+
+[Lihat rincian perubahan per commit](../../README.md#riwayat-versi).
