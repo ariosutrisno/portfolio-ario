@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show appBuildName, appBuildNumber;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -43,9 +44,7 @@ void main() {
 
       expect(find.text('AS'), findsWidgets);
       expect(
-        find.text(
-          '© ${DateTime.now().year} Ario Sutrisno. All rights reserved.',
-        ),
+        find.textContaining('© ${DateTime.now().year} Ario Sutrisno'),
         findsOneWidget,
       );
       expect(find.text('Lihat Portofolio'), findsOneWidget);
@@ -79,7 +78,12 @@ void main() {
         );
       }
 
-      expect(find.text('Kembali ke atas'), findsOneWidget);
+      expect(find.byKey(const ValueKey('footer-details')), findsOneWidget);
+      expect(find.text('v$appBuildName'), findsOneWidget);
+      expect(
+        find.byTooltip('Versi $appBuildName+$appBuildNumber'),
+        findsOneWidget,
+      );
     });
   }
 
@@ -155,6 +159,17 @@ void main() {
     }
     final identity = find.byKey(const ValueKey('footer-identity'));
     final details = find.byKey(const ValueKey('footer-details'));
+    final version = find.text('v$appBuildName');
+    expect(version, findsOneWidget);
+    expect(
+      tester.getCenter(version).dy,
+      closeTo(tester.getCenter(identity).dy, 1),
+    );
+    expect(
+      tester.getTopLeft(version).dx,
+      greaterThan(tester.getTopRight(identity).dx),
+    );
+    expect(tester.widget<Text>(version).style?.fontSize, 13);
     expect(tester.getTopLeft(identity).dx, closeTo(87, 1));
     expect(tester.getTopRight(details).dx, closeTo(1279, 1));
     expect(tester.takeException(), isNull);

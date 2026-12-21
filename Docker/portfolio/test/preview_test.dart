@@ -20,7 +20,7 @@ void main() {
       );
       addTearDown(tester.view.reset);
       const preview = bool.fromEnvironment('PREVIEW');
-      const studies = [CaseStudies.fsms, CaseStudies.digitalRamp];
+      const studies = CaseStudies.selected;
       final manifest = await tester.runAsync(
         () => AssetManifest.loadFromAssetBundle(rootBundle),
       );
@@ -56,45 +56,52 @@ void main() {
         });
       }
 
-      final filter = find.byKey(const ValueKey('filter-Website'));
-      await Scrollable.ensureVisible(tester.element(filter), alignment: .2);
-      await tester.pumpAndSettle();
-      await tester.tap(filter);
-      await tester.pumpAndSettle();
-      expect(find.byType(ProjectCover), findsNWidgets(2));
-      for (final study in studies) {
-        final card = find.byKey(ValueKey(study.slug));
-        final photo = find.image(
-          AssetImage('assets/gallery/${study.slug}.png'),
-        );
-        expect(find.descendant(of: card, matching: photo), findsOneWidget);
-        await Scrollable.ensureVisible(tester.element(card), alignment: .45);
+      for (final category in ['Data Analytics', 'Website']) {
+        final filter = find.byKey(ValueKey('filter-$category'));
+        await Scrollable.ensureVisible(tester.element(filter), alignment: .2);
         await tester.pumpAndSettle();
-        await save('${study.slug}-card');
-        await tester.tap(find.descendant(of: card, matching: photo));
+        await tester.tap(filter);
         await tester.pumpAndSettle();
-        expect(
-          find.descendant(of: find.byType(StudyGallery), matching: photo),
-          findsOneWidget,
-        );
-        await save('${study.slug}-detail');
-        final zoom = find.text('Perbesar gambar');
-        await tester.ensureVisible(zoom);
-        await tester.pumpAndSettle();
-        await tester.tap(zoom);
-        await tester.pumpAndSettle();
-        expect(
-          find.descendant(of: find.byType(InteractiveViewer), matching: photo),
-          findsOneWidget,
-        );
-        await tester.tap(find.byTooltip('Tutup gambar'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Tutup detail'));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
+        expect(find.byType(ProjectCover), findsNWidgets(2));
+        for (final study in CaseStudies.filter(category)) {
+          final card = find.byKey(ValueKey(study.slug));
+          final photo = find.image(
+            AssetImage('assets/gallery/${study.slug}.png'),
+          );
+          expect(find.descendant(of: card, matching: photo), findsOneWidget);
+          await Scrollable.ensureVisible(tester.element(card), alignment: .45);
+          await tester.pumpAndSettle();
+          await save('${study.slug}-card');
+          await tester.tap(find.descendant(of: card, matching: photo));
+          await tester.pumpAndSettle();
+          expect(
+            find.descendant(of: find.byType(StudyGallery), matching: photo),
+            findsOneWidget,
+          );
+          await save('${study.slug}-detail');
+          final zoom = find.text('Perbesar gambar');
+          await tester.ensureVisible(zoom);
+          await tester.pumpAndSettle();
+          await tester.tap(zoom);
+          await tester.pumpAndSettle();
+          expect(
+            find.descendant(
+              of: find.byType(InteractiveViewer),
+              matching: photo,
+            ),
+            findsOneWidget,
+          );
+          await tester.tap(find.byTooltip('Tutup gambar'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byTooltip('Tutup detail'));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        }
       }
       if (!preview) return;
-      Scrollable.of(tester.element(filter)).position.jumpTo(0);
+      Scrollable.of(tester.element(find.byKey(const ValueKey('filter-Semua'))))
+          .position
+          .jumpTo(0);
       await tester.pumpAndSettle();
       await save('hero');
       await tester.tap(find.byTooltip('Aktifkan mode gelap'));

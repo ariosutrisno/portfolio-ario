@@ -82,7 +82,7 @@ void main() {
         );
       }
 
-      expect(find.text('github.com/ariosutrisno'), findsOneWidget);
+      expect(find.text('BAHASA'), findsOneWidget);
     });
   }
 }

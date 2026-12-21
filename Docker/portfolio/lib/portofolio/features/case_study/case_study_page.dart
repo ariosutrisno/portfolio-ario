@@ -13,12 +13,31 @@ class ProjectCover extends StatelessWidget {
   Widget build(BuildContext context) {
     final gallery = MediaLibrary.gallery(MediaLibrary.of(context), study.slug);
     final illustration = CustomPaint(painter: ProjectArt(study.slug));
+    final isDataProject =
+        study == CaseStudies.production || study == CaseStudies.cockpit;
     return AspectRatio(
       aspectRatio: 1.6,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14),
         child: gallery.isEmpty
             ? illustration
+            : isDataProject
+            ? DecoratedBox(
+                decoration: const BoxDecoration(
+                  gradient: RadialGradient(
+                    colors: [Color(0xff214978), Color(0xff06152f)],
+                    radius: .74,
+                  ),
+                ),
+                child: SiteImage(
+                  gallery.first,
+                  'Ilustrasi ${study.title}',
+                  fit: study == CaseStudies.production
+                      ? BoxFit.cover
+                      : BoxFit.contain,
+                  fallback: illustration,
+                ),
+              )
             : ColoredBox(
                 color: context.colors.surfaceContainerLow,
                 child: Padding(
@@ -205,7 +224,12 @@ class _StudyGalleryState extends State<StudyGallery> {
       ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: widget.images.length == 1
-            ? _slide(0)
+            ? ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * .56,
+                ),
+                child: _slide(0),
+              )
             : AspectRatio(
                 aspectRatio: 1.6,
                 child: PageView.builder(

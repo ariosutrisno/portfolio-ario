@@ -24,11 +24,11 @@ class _CvContent extends StatelessWidget {
     children: [
       layout.identity(context),
       layout.section('PROFIL PROFESIONAL', icon: Icons.person_outline),
-      layout.paragraph(
-        'Lulusan ${AppConfig.education} dari ${AppConfig.school}. ${AppConfig.summary}',
-      ),
+      layout.paragraph(AppConfig.summary),
       layout.gap(14),
-      layout.paragraph(AppConfig.interests),
+      layout.paragraph(
+        'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Saya tertarik pada otomatisasi pekerjaan rutin dan pemanfaatan kecerdasan buatan dalam pengembangan aplikasi.',
+      ),
       layout.gap(52),
       if (layout.twoColumns)
         Row(
@@ -46,8 +46,6 @@ class _CvContent extends StatelessWidget {
       ],
       layout.section('PROYEK PILIHAN', icon: Icons.folder_open_outlined),
       _projects(),
-      layout.section('GITHUB', icon: Icons.code),
-      layout.github(context),
       layout.gap(60),
     ],
   );
@@ -74,8 +72,6 @@ class _CvContent extends StatelessWidget {
         layout.paragraph('${org.role} · ${org.period}'),
         layout.gap(14),
         layout.paragraph(org.task),
-        layout.section('BAHASA', icon: Icons.translate),
-        layout.paragraph(AppConfig.languages),
       ],
     );
   }
@@ -101,8 +97,10 @@ class _CvContent extends StatelessWidget {
         layout.gap(6),
         layout.paragraph(skill.value.join(' · ')),
       ],
-      layout.section('SOFT SKILLS', icon: Icons.groups_outlined),
+      layout.section('KEAHLIAN INTERPERSONAL', icon: Icons.groups_outlined),
       layout.paragraph(AppConfig.softSkills.join(' · ')),
+      layout.section('BAHASA', icon: Icons.translate),
+      layout.paragraph(AppConfig.languages),
     ],
   );
 
@@ -125,7 +123,7 @@ class _CvContent extends StatelessWidget {
                 children: [
                   layout.title(study.title),
                   layout.gap(12),
-                  layout.paragraph(study.summary),
+                  layout.paragraph(study.context),
                   layout.gap(4),
                   for (final step in study.steps) _bullet(step),
                   layout.gap(14),
@@ -142,7 +140,7 @@ class _CvContent extends StatelessWidget {
                         style: layout.font(
                           17,
                           minimum: 15,
-                          color: layout.style.accent,
+
                           weight: FontWeight.w700,
                           height: 1.55,
                         ),
@@ -161,10 +159,7 @@ class _CvContent extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          '•',
-          style: layout.font(19, color: layout.style.accent, height: 1.62),
-        ),
+        Text('•', style: layout.font(18, height: 1.58)),
         const SizedBox(width: 12),
         Expanded(child: layout.paragraph(value)),
       ],

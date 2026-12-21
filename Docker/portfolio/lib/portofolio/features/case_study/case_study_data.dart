@@ -19,11 +19,11 @@ abstract final class CaseStudies {
   static const production = CaseStudyData(
     slug: 'produksi',
     title: 'Flight Production Data Reporting',
-    summary: 'Laporan produksi penerbangan berdasarkan penumpang, kargo, rute, dan jam operasional pesawat.',
+    summary: 'Laporan bulanan dan triwulanan tentang jumlah penumpang, volume kargo, rute, dan jam operasional pesawat.',
     categories: ['Data Analytics'],
     tools: ['Microsoft Excel', 'Skywise', 'Dashboard GA'],
-    context: 'Tim internal dan pihak eksternal membutuhkan data produksi yang konsisten untuk meninjau kinerja penerbangan.',
-    role: 'Saya menyiapkan dan menganalisis data produksi penerbangan.',
+    context: 'Tim operasional memerlukan data yang konsisten untuk membandingkan kinerja penerbangan dari bulan ke bulan.',
+    role: 'Menyusun laporan bulanan dan triwulanan dari data penumpang, kargo, rute, dan jam operasional pesawat.',
     goal: 'Menyediakan laporan berkala yang dapat digunakan untuk memantau kinerja operasional.',
     steps: [
       'Mengumpulkan, menggabungkan, membersihkan, dan memvalidasi data penerbangan.',
@@ -38,7 +38,7 @@ abstract final class CaseStudies {
     categories: ['Data Analytics'],
     tools: ['Microsoft Excel'],
     context: 'Manajemen perlu meninjau jam terbang menurut jabatan, jenis pesawat, dan periode.',
-    role: 'Saya mengolah catatan jam terbang dan menyajikan perbandingan produktivitas awak pesawat.',
+    role: 'Membandingkan produktivitas pilot dan awak kabin berdasarkan total dan rata-rata jam terbang.',
     goal: 'Membantu manajemen mengevaluasi produktivitas pilot dan awak kabin.',
     steps: [
       'Mengelola data jam terbang dan jumlah kru aktif.',
@@ -50,14 +50,14 @@ abstract final class CaseStudies {
   static const fsms = CaseStudyData(
     slug: 'fsms',
     title: 'FSMS (FOO Station Management System)',
-    summary: 'Sistem pengelolaan personel, jadwal, dan pelatihan Ground Staff di bandara domestik dan internasional.',
+    summary: 'Aplikasi web untuk mengelola data personel dan jadwal pelatihan Ground Staff di bandara domestik dan internasional.',
     categories: ['Website'],
     platforms: ['Web'],
-    context: 'Pelatihan petugas operasional yang ditangani Garuda Indonesia berlangsung di berbagai bandara.',
-    role: 'Saya mengembangkan aplikasi web untuk mengelola data personel dan memantau pelatihan.',
+    context: 'Garuda Indonesia mengelola pelatihan petugas di berbagai bandara. Tim perlu mengetahui siapa yang sudah mengikuti pelatihan dan siapa yang masih perlu dijadwalkan.',
+    role: 'Mengembangkan aplikasi web untuk menjadwalkan dan memantau pelatihan petugas di bandara domestik dan internasional.',
     goal: 'Memudahkan tim mengetahui kebutuhan dan status pelatihan tiap petugas.',
     steps: [
-      'Mengelola database personel dan lokasi bandara.',
+      'Mengelola data personel dan lokasi bandara.',
       'Mengatur jadwal dan kebutuhan pelatihan.',
       'Memantau penyelesaian pelatihan tiap petugas.',
       'Menyediakan laporan perkembangan pelatihan untuk evaluasi manajemen.',
@@ -71,7 +71,7 @@ abstract final class CaseStudies {
     platforms: ['Android', 'iOS', 'Web'],
     tools: ['Flutter', 'Laravel', 'REST API', 'MySQL'],
     context: 'Saat pesawat berada di darat, petugas perlu mencatat waktu aktivitas, hasil pemeriksaan, dan informasi keterlambatan.',
-    role: 'Saya mengembangkan alur pencatatan, verifikasi, dan pelaporan untuk petugas di area ramp.',
+    role: 'Membuat fitur pencatatan pemeriksaan pesawat, verifikasi dengan tanda tangan digital, dan pembuatan laporan PDF.',
     goal: 'Memudahkan petugas meninjau kembali riwayat penanganan pesawat.',
     steps: [
       'Mengelola penugasan petugas operasional.',

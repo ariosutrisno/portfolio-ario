@@ -57,10 +57,19 @@ void main() {
         expect(find.text('Profil lengkap'), findsNothing);
         expect(find.byTooltip('Profil lengkap'), findsNothing);
         expect(find.byType(BackButton), findsOneWidget);
-        expect(find.text('github.com/ariosutrisno'), findsOneWidget);
+        expect(find.textContaining('github.com/'), findsNothing);
+        expect(find.text('GITHUB'), findsNothing);
         expect(find.byType(Image), findsOneWidget);
         expect(find.text('Bekasi, Jawa Barat, Indonesia'), findsOneWidget);
-        expect(find.text('Website Portfolio'), findsOneWidget);
+        expect(find.text('Portofolio'), findsOneWidget);
+        for (final text in tester.widgetList<Text>(
+          find.descendant(
+            of: find.byType(SelectionArea),
+            matching: find.byType(Text),
+          ),
+        )) {
+          expect(text.style?.color, Colors.black, reason: text.data);
+        }
         expect(find.text('LinkedIn'), findsOneWidget);
         expect(find.text('Digital Ramp Checklist'), findsOneWidget);
         expect(find.text('Cockpit & Cabin Crew Productivity'), findsOneWidget);
@@ -69,6 +78,16 @@ void main() {
           findsOneWidget,
         );
         final company = find.text(AppConfig.current.company);
+        expect(
+          find.textContaining(
+            'Saya bergabung dengan Garuda Indonesia pada Januari 2023.',
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Masa kerja di perusahaan\nJanuari 2023 – Sekarang'),
+          findsOneWidget,
+        );
         final role = find.text(AppConfig.current.role);
         expect(
           tester.getTopLeft(role).dy - tester.getBottomLeft(company).dy,

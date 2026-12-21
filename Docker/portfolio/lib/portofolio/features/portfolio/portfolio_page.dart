@@ -1,4 +1,5 @@
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
+import 'package:flutter/services.dart' show appBuildName, appBuildNumber;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/design_system.dart';
@@ -298,21 +299,81 @@ class _PortfolioPageState extends State<PortfolioPage> {
       ),
     ),
   );
+
   Widget _footer() => AppShell(
     child: Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          const AppCopyright(key: ValueKey('footer-identity')),
-          TextButton(
-            key: const ValueKey('footer-details'),
-            onPressed: () => _go(Section.home),
-            child: const Text('Kembali ke atas'),
-          ),
-        ],
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: context.colors.outlineVariant)),
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final compact = box.maxWidth < 640 * context.scale;
+          const backKey = ValueKey('footer-details');
+          void backToTop() => _go(Section.home);
+
+          return Row(
+            children: [
+              Expanded(
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 4,
+                  children: [
+                    AppCopyright(
+                      key: const ValueKey('footer-identity'),
+                      compact: compact,
+                    ),
+                    // Nomor build lengkap tersedia saat diarahkan atau ditekan lama.
+                    if (appBuildName != null)
+                      Tooltip(
+                        message: appBuildNumber == null
+                            ? 'Versi $appBuildName'
+                            : 'Versi $appBuildName+$appBuildNumber',
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 1,
+                              height: 14,
+                              color: context.colors.outlineVariant,
+                            ),
+                            const SizedBox(width: 12),
+                            Flexible(
+                              child: Text(
+                                'v$appBuildName',
+                                style: context.fonts.bodySmall?.copyWith(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: context.colors.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              if (compact)
+                IconButton(
+                  key: backKey,
+                  tooltip: 'Kembali ke atas',
+                  onPressed: backToTop,
+                  icon: const Icon(Icons.arrow_upward_rounded),
+                )
+              else
+                TextButton.icon(
+                  key: backKey,
+                  onPressed: backToTop,
+                  iconAlignment: IconAlignment.end,
+                  icon: const Icon(Icons.arrow_upward_rounded, size: 18),
+                  label: const Text('Kembali ke atas'),
+                ),
+            ],
+          );
+        },
       ),
     ),
   );

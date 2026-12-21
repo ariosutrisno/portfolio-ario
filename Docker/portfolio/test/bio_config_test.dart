@@ -35,9 +35,11 @@ void main() {
       'Agustus 2020 – November 2020',
     ]);
     expect(AppConfig.internship.role, 'Backend Developer Intern');
+    expect(AppConfig.current.role, 'Associate Operation Control Officer');
+    expect(AppConfig.current.unit, 'Operation Control Center');
     expect(
-      AppConfig.current.role,
-      'Analyst & Software Engineer (Associate Officer Control Centre)',
+      AppConfig.publicRole,
+      'Operation Control Officer | Data Analyst | Web & Mobile Developer',
     );
   });
 

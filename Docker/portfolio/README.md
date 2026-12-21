@@ -29,12 +29,14 @@ Letakkan file langsung di `Docker/portfolio/assets/`. Folder sudah dideklarasika
 
 | Nama | Rekomendasi |
 | --- | --- |
-| `gallery/ga-flight.png` | Ilustrasi pesawat hasil generasi AI untuk latar beranda. Pertahankan rasio 5:2 dengan pesawat di kanan dan ruang gelap di kiri untuk teks. |
+| `gallery/ga-flight.png` | Ilustrasi AI berdasarkan referensi GA_FLY.jpg dengan corak Tahilalats dan latar landasan saat senja. Banner 5:2 menempatkan pesawat di sisi kanan. |
 | `hero.webp` | Foto pribadi opsional 1120 × 980 px dengan ruang aman di sekitar wajah. |
 | `about.webp` | Foto saat bekerja, 1280 × 800 px. |
 | `garuda.webp` | Logo berizin dengan latar transparan, sekitar 256 × 256 px. |
 | `gallery/fsms.png` | Halaman masuk FSMS dengan kolom akun kosong. |
 | `gallery/digital-ramp-checklist.png` | Halaman masuk Digital Ramp Checklist. |
+| `gallery/produksi.png` | Ilustrasi laporan produksi penerbangan dari Data Prod.png. |
+| `gallery/cockpit.png` | Ilustrasi produktivitas pilot dan awak kabin dari Data Cockpit.png. |
 | `CV-Ario-Sutrisno.pdf` | CV publik tanpa informasi pribadi yang tidak perlu. Sesuaikan `AppConfig.cv` bila namanya berubah. |
 
 Simpan sampul di `gallery/<slug>.png`. Gambar tambahan mengikuti pola `<slug>-01.webp`, `<slug>-02.webp` di folder `assets/`. Slug saat ini adalah `fsms`, `digital-ramp-checklist`, `produksi`, dan `cockpit`. Sampul ditampilkan lebih dulu, diikuti gambar tambahan sesuai urutan nama file. Pertahankan keterbacaan teks dan kompres gambar seperlunya. Jangan membuat file kosong. Jika aset belum ada, aplikasi memakai ilustrasi dan menyembunyikan aksi unduh.

@@ -21,6 +21,7 @@ class HeroSection extends StatelessWidget {
   Widget _hero(BuildContext context) {
     final width = context.screenWidth;
     final wide = width >= 980 * context.scale.clamp(1, 1.6);
+    final roleSize = wide ? 18.0 : 17.0;
     final hasPortrait = MediaLibrary.of(context).contains('assets/hero.webp');
     final size = wide
         ? (width * .057).clamp(48.0, 78.0)
@@ -53,9 +54,10 @@ class HeroSection extends StatelessWidget {
           AppConfig.roleLines(
             (wide ? (width - 48).clamp(0, 1192) / 2 : width - 32) /
                 context.scale,
+            fontSize: roleSize,
           ),
           style: context.fonts.titleLarge?.copyWith(
-            fontSize: wide ? 19 : 17,
+            fontSize: roleSize,
             height: 1.45,
             color: context.colors.secondary,
             letterSpacing: -.25,
@@ -94,63 +96,46 @@ class HeroSection extends StatelessWidget {
         fallback: const AppIdentityMark(),
       ),
     );
-    // Posisikan pesawat di atas teks pada layar sempit.
-    final bannerHeight = wide
-        ? (width * .4).clamp(390.0, 720.0)
-        : (width * .7).clamp(165.0, 360.0);
+    // Jaga hidung dan ekor pesawat tetap terlihat di atas teks ponsel.
+    final bannerHeight = wide ? (width * .36).clamp(492.0, 720.0) : width * .62;
+    final sceneWidth = width.clamp(0.0, 2200.0);
     return ColoredBox(
       color: _navy,
       child: Stack(
         children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: bannerHeight,
-            child: Image.asset(
-              AppConfig.flightPhoto,
-              fit: BoxFit.cover,
-              alignment: wide ? const Alignment(0, -.2) : Alignment.centerRight,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) =>
-                  const CustomPaint(painter: AviationArt()),
-            ),
-          ),
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: bannerHeight,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [_navy.withValues(alpha: 0), _navy],
-                  stops: [wide ? .73 : .57, 1],
-                ),
-              ),
-            ),
-          ),
           if (wide)
             Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      _navy.withValues(alpha: .86),
-                      _navy.withValues(alpha: .65),
-                      _navy.withValues(alpha: hasPortrait ? .40 : 0),
-                    ],
-                    stops: const [0, .39, .62],
+              child: Center(
+                child: SizedBox(
+                  width: sceneWidth,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: SizedBox(
+                      width: sceneWidth * .815,
+                      child: AspectRatio(
+                        aspectRatio: 2.5,
+                        child: _flightScene(
+                          wide: true,
+                          fadeRight: width > sceneWidth,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
+            )
+          else
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: bannerHeight,
+              child: _flightScene(wide: false),
             ),
           AppShell(
             child: Padding(
               padding: EdgeInsets.only(
-                top: wide ? 52 : bannerHeight - 18,
+                top: wide ? 52 : bannerHeight + 4,
                 bottom: wide ? 44 : 24,
               ),
               child: wide
@@ -183,6 +168,51 @@ class HeroSection extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _flightScene({required bool wide, bool fadeRight = false}) {
+    final clear = _navy.withValues(alpha: 0);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Image.asset(
+          AppConfig.flightPhoto,
+          fit: BoxFit.cover,
+          alignment: Alignment.centerRight,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => const CustomPaint(painter: AviationArt()),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [if (wide) _navy, clear, clear, _navy],
+              stops: [if (wide) 0, .19, .83, 1],
+            ),
+          ),
+        ),
+        if (wide)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  _navy,
+                  _navy.withValues(alpha: .84),
+                  clear,
+                  if (fadeRight) ...[clear, _navy],
+                ],
+                stops: [
+                  0,
+                  .28,
+                  .44,
+                  if (fadeRight) ...[.979, 1],
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
@@ -314,12 +344,17 @@ class AboutSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Sejak ${AppConfig.current.start}, saya bekerja di ${AppConfig.department} ${AppConfig.workplace}.',
+            'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Saya bergabung dengan ${AppConfig.current.company} pada ${AppConfig.current.start} dan saat ini menjabat sebagai ${AppConfig.current.role} di unit ${AppConfig.department}.',
             style: context.fonts.bodyLarge,
           ),
           const SizedBox(height: 16),
           Text(
-            'Pekerjaan saya dimulai dari cara tim mencatat dan menggunakan data. Saya menerjemahkan kebutuhan itu menjadi aplikasi, misalnya untuk memantau pelatihan petugas di berbagai bandara atau memeriksa pesawat di area ramp.',
+            'Saya mengolah data operasional penerbangan, menganalisis produktivitas pilot dan awak kabin, serta mengembangkan aplikasi web dan mobile.',
+            style: context.fonts.bodyMedium,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Saya mempelajari cara kerja tim di bandara, lalu menerjemahkan kebutuhan mereka menjadi aplikasi untuk memantau pelatihan petugas dan mencatat pemeriksaan pesawat di darat. Catatan digital ini membantu tim memeriksa keakuratan data dan menyusun laporan untuk pengambilan keputusan.',
             style: context.fonts.bodyMedium,
           ),
           const SizedBox(height: 22),
@@ -378,7 +413,9 @@ class ExperienceSection extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    job.period,
+                    job.until == null
+                        ? '${job.companyPeriod} · ${job.duration(DateTime.now())}'
+                        : job.period,
                     style: context.fonts.bodyMedium?.copyWith(
                       color: context.colors.secondary,
                       fontWeight: FontWeight.w700,
@@ -386,12 +423,7 @@ class ExperienceSection extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(job.role, style: context.fonts.headlineSmall),
-                  Text(
-                    job.until == null
-                        ? '${job.unit} · ${job.duration(DateTime.now())}'
-                        : job.unit,
-                    style: context.fonts.bodyMedium,
-                  ),
+                  Text(job.unit, style: context.fonts.bodyMedium),
                   const SizedBox(height: 16),
                   for (final task in job.tasks)
                     Padding(

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rilis Version · Portfolio Ario"
+  short_description: "Tentukan versi dari Git dan uji rilis lokal portfolio-ario"
+  default_prompt: "Gunakan $rilis-version untuk menyiapkan rilis lokal portfolio-ario tanpa commit atau push."
