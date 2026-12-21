@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:portofolio/portofolio/app.dart';
+import 'package:portofolio/portofolio/features/portfolio/profile_sections.dart';
 
 void main() {
   const viewports = <String, Size>{
@@ -48,8 +49,20 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Lihat Portofolio'), findsOneWidget);
+      final highlights = find.descendant(
+        of: find.byType(Highlights),
+        matching: find.byType(Text),
+      );
+      expect(tester.widgetList<Text>(highlights).map((text) => text.data), [
+        'Web & Mobile',
+        'Pengembangan aplikasi',
+        'Data Analytics',
+        'Analisis dan pelaporan',
+        'Aviation',
+        'Industri penerbangan',
+      ]);
       expect(find.text('FSMS (FOO Station Management System)'), findsOneWidget);
-      expect(find.text('Ramp Checklist Digital'), findsOneWidget);
+      expect(find.text('Digital Ramp Checklist'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       final scrollable = find.byType(SingleChildScrollView);
@@ -116,7 +129,7 @@ void main() {
         find.byTooltip('Buka menu'),
         size.width < 1366 ? findsOneWidget : findsNothing,
       );
-      expect(find.text('Ramp Checklist Digital'), findsOneWidget);
+      expect(find.text('Digital Ramp Checklist'), findsOneWidget);
       expect(find.text('Lihat Detail'), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
@@ -133,6 +146,13 @@ void main() {
     await tester.pumpWidget(const PortfolioApp());
     await tester.pumpAndSettle();
 
+    for (final label in ['GitHub', 'LinkedIn', 'Kirim Email']) {
+      expect(find.byTooltip(label), findsNothing);
+      expect(find.widgetWithText(OutlinedButton, label), findsOneWidget);
+    }
+    for (final label in ['Beranda', 'Resume', 'CV']) {
+      expect(find.text(label), findsOneWidget);
+    }
     final identity = find.byKey(const ValueKey('footer-identity'));
     final details = find.byKey(const ValueKey('footer-details'));
     expect(tester.getTopLeft(identity).dx, closeTo(87, 1));

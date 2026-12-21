@@ -21,14 +21,19 @@ void main() {
   test('kategori tidak menduplikasi proyek', () {
     expect(
       CaseStudies.filter('Semua').map((p) => p.slug).toSet(),
-      hasLength(5),
+      hasLength(4),
     );
     expect(CaseStudies.filter('Website'), [
       CaseStudies.fsms,
       CaseStudies.digitalRamp,
     ]);
     expect(CaseStudies.filter('Mobile'), [CaseStudies.digitalRamp]);
-    expect(CaseStudies.filter('Data Analytics'), hasLength(3));
+    expect(CaseStudies.filter('Data Analytics'), hasLength(2));
+    expect(
+      CaseStudies.production.tools,
+      containsAll(['Skywise', 'Dashboard GA']),
+    );
+    expect(CaseStudies.digitalRamp.platforms, ['Android', 'iOS', 'Web']);
     expect(CaseStudies.filter('arsip'), isEmpty);
     expect(CaseStudies.fsms.summary, contains('pelatihan Ground Staff'));
   });
@@ -158,7 +163,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('filter-Mobile')));
     await tester.pumpAndSettle();
     expect(find.byType(ProjectCard), findsOneWidget);
-    expect(find.text('Ramp Checklist Digital'), findsOneWidget);
+    expect(find.text('Digital Ramp Checklist'), findsOneWidget);
     final card = find.byType(ProjectCard);
     final ink = find.descendant(of: card, matching: find.byType(InkWell));
     final focus = tester.widget<InkWell>(ink).focusNode!;
@@ -176,7 +181,7 @@ void main() {
     expect(tester.getTopLeft(card).dy, closeTo(top, 1));
     await tester.tap(find.byKey(const ValueKey('filter-Data Analytics')));
     await tester.pumpAndSettle();
-    expect(find.byType(ProjectCard), findsNWidgets(3));
+    expect(find.byType(ProjectCard), findsNWidgets(2));
     await tester.tap(find.byKey(const ValueKey('nav-contact')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kembali ke atas'));

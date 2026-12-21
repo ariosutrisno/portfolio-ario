@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_config.dart';
+import '../../core/bio_config.dart';
 import '../../core/design_system.dart';
 import '../../core/site.dart';
 
@@ -11,9 +12,9 @@ enum DocumentStyle {
     'assets/resume.png',
     Color(0xff031428),
     Colors.white,
-    Color(0xff24f4f5),
+    Color(0xff50e4e8),
   ),
-  cv('assets/cv.png', Colors.white, Color(0xff06142e), Color(0xff00484e));
+  cv('assets/cv.png', Colors.white, Color(0xff06142e), Color(0xff006967));
 
   const DocumentStyle(this.photo, this.paper, this.ink, this.accent);
   final String photo;
@@ -81,26 +82,29 @@ class DocumentView extends StatelessWidget {
   }
 }
 
-// Skala mengikuti lebar desain asli. Teks isi tetap terbaca di ponsel.
+// Jaga jarak baca saat dokumen menyempit atau teks diperbesar.
 class DocumentLayout {
   DocumentLayout(this.style, this.available, this.textScale);
   final DocumentStyle style;
   final double available, textScale;
   static const width = 1055.0;
-  static const teal = Color(0xff028c86);
   bool get twoColumns => available >= 790 * math.max(1, textScale);
-  bool get compact => available < 580 * textScale;
-  double get margin => math.max(16, px(style == DocumentStyle.cv ? 37 : 69));
+  double get margin =>
+      math.max(18, px(style == DocumentStyle.cv || available < 600 ? 60 : 76));
   double px(double size) => size * available / width;
-  SizedBox gap(double height) =>
-      SizedBox(height: math.max(height * .55, px(height)));
+  double space(double size) => math.max(size * .76, px(size));
+  SizedBox gap(double height) => SizedBox(height: space(height));
+
+  Color get secondary => style == DocumentStyle.cv
+      ? const Color(0xff35495d)
+      : const Color(0xffcedceb);
 
   TextStyle font(
     double size, {
-    double minimum = 15,
+    double minimum = 16,
     FontWeight weight = FontWeight.w500,
     Color? color,
-    double height = 1.2,
+    double height = 1.45,
     double tracking = 0,
   }) => TextStyle(
     inherit: false,
@@ -110,54 +114,208 @@ class DocumentLayout {
     fontWeight: weight,
     color: color ?? style.ink,
     height: height,
-    letterSpacing: px(tracking),
+    letterSpacing: space(tracking),
+  );
+
+  Widget paragraph(String value) => Text(
+    value,
+    style: font(19, weight: FontWeight.w400, color: secondary, height: 1.62),
   );
 
   Widget heading(String label, TextStyle textStyle) =>
       Semantics(header: true, child: Text(label, style: textStyle));
 
-  Widget identity() => Column(
+  Widget title(String value) => heading(
+    value,
+    font(
+      25,
+      minimum: 20,
+      weight: FontWeight.w800,
+      height: 1.32,
+    ).copyWith(fontFamily: AppFonts.display),
+  );
+
+  Widget rule() =>
+      Container(height: 1, color: style.accent.withValues(alpha: .27));
+
+  Widget section(String label, {IconData? icon, bool first = false}) => Padding(
+    padding: EdgeInsets.only(top: first ? 0 : space(52), bottom: space(24)),
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final showIcon = icon != null && box.maxWidth >= 265 * textScale;
+        final iconSize = space(26);
+        final inset = showIcon ? iconSize + 12 : 0.0;
+        return Row(
+          children: [
+            if (showIcon) ...[
+              Icon(icon, color: style.accent, size: iconSize),
+              const SizedBox(width: 12),
+            ],
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth - inset),
+              child: heading(
+                label,
+                font(
+                  21,
+                  minimum: 16,
+                  color: style.accent,
+                  weight: FontWeight.w800,
+                  tracking: 1.6,
+                  height: 1.4,
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 18),
+                child: rule(),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+
+  Widget identity(BuildContext context) {
+    final links = Contacts.links();
+    final email = links['Kirim Email'];
+    final linkedIn = links['LinkedIn'];
+    final spaceForText = (available - margin * 2) / textScale;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        gap(16),
+        Row(
+          children: [
+            Container(width: space(52), height: 2, color: style.accent),
+            const SizedBox(width: 16),
+            Expanded(
+              child: heading(
+                style == DocumentStyle.cv ? 'CURRICULUM VITAE' : 'RESUME',
+                font(
+                  19,
+                  minimum: 14,
+                  tracking: 3.5,
+                  weight: FontWeight.w800,
+                  color: style.accent,
+                ),
+              ),
+            ),
+          ],
+        ),
+        gap(16),
+        heading(
+          AppConfig.name,
+          font(
+            94,
+            minimum: 42,
+            height: 1.15,
+            weight: FontWeight.w800,
+          ).copyWith(fontFamily: AppFonts.display, letterSpacing: -px(3)),
+        ),
+        gap(14),
+        Text(
+          AppConfig.roleLines(spaceForText),
+          style: font(26, minimum: 18, weight: FontWeight.w600, height: 1.5),
+        ),
+        gap(22),
+        Row(
+          children: [
+            Icon(Icons.location_on_outlined, color: secondary, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                BioConfig.location,
+                style: font(18, color: secondary),
+              ),
+            ),
+          ],
+        ),
+        gap(6),
+        Wrap(
+          spacing: space(32),
+          children: [
+            if (email != null)
+              _link(context, BioConfig.email, email, email: true),
+            Wrap(
+              spacing: space(32),
+              children: [
+                if (linkedIn != null) _link(context, 'LinkedIn', linkedIn),
+                _link(
+                  context,
+                  'Website Portfolio',
+                  Uri.parse(AppConfig.website),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget position(Position job) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      heading(
-        AppConfig.name,
-        font(
-          style == DocumentStyle.cv ? 121 : 125,
-          minimum: 30,
-          height: compact ? 1 : .92,
-          weight: FontWeight.w900,
-          tracking: -3,
-        ),
-      ),
-      if (compact) gap(5),
       Text(
-        AppConfig.publicRole,
+        job.period,
         style: font(
-          style == DocumentStyle.cv ? 43 : 41,
-          minimum: 18,
-          weight: style == DocumentStyle.cv ? FontWeight.w700 : FontWeight.w500,
-          color: style == DocumentStyle.cv
-              ? style.ink
-              : const Color(0xffe3e9f0),
+          17,
+          minimum: 15,
+          color: style.accent,
+          weight: FontWeight.w700,
+          tracking: .4,
         ),
       ),
+      gap(9),
+      title(job.company),
+      gap(10),
+      Text(job.role, style: font(20, minimum: 17, weight: FontWeight.w600)),
+      if (job == AppConfig.current) ...[
+        gap(4),
+        Text(job.unit, style: font(18, color: secondary)),
+      ],
     ],
+  );
+
+  Widget _link(
+    BuildContext context,
+    String label,
+    Uri url, {
+    bool email = false,
+  }) => TextButton(
+    style: TextButton.styleFrom(
+      padding: EdgeInsets.zero,
+      alignment: Alignment.centerLeft,
+      foregroundColor: style.accent,
+      minimumSize: const Size(48, 48),
+      side: BorderSide.none,
+    ),
+    onPressed: () => Contacts.open(context, url),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          email ? Icons.mail_outline : Icons.north_east,
+          size: 18,
+          color: style.accent,
+        ),
+        const SizedBox(width: 9),
+        Flexible(
+          child: Text(
+            label,
+            style: font(18, color: style.accent, weight: FontWeight.w700),
+          ),
+        ),
+      ],
+    ),
   );
 
   Widget github(BuildContext context) {
     final url = Contacts.links()['GitHub'];
     if (url == null) return const SizedBox.shrink();
-    return TextButton(
-      style: TextButton.styleFrom(
-        padding: EdgeInsets.zero,
-        alignment: Alignment.centerLeft,
-        foregroundColor: style.ink,
-        minimumSize: const Size(48, 48),
-        side: BorderSide.none,
-      ),
-      onPressed: () => Contacts.open(context, url),
-      child: Text('${url.host}${url.path}', style: font(29, minimum: 16)),
-    );
+    return _link(context, '${url.host}${url.path}', url);
   }
 }
 

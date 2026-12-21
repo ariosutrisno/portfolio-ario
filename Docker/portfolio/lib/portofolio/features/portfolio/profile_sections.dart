@@ -10,182 +10,200 @@ import '../../core/widgets/aviation_art.dart';
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key, required this.onWork, required this.onContact});
   final VoidCallback onWork, onContact;
+  static const _navy = Color(0xff051c36);
+
   @override
-  Widget build(BuildContext context) {
-    final size = AppTypeScale.hero(context.screenWidth).clamp(38.0, 78.0);
-    return AppShell(
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: context.isCompact
-              ? 36
-              : context.responsive(compact: 40.0, medium: 48.0, expanded: 64.0),
+  Widget build(BuildContext context) => Theme(
+    data: AppTheme.dark,
+    child: Builder(builder: _hero),
+  );
+
+  Widget _hero(BuildContext context) {
+    final width = context.screenWidth;
+    final wide = width >= 980 * context.scale.clamp(1, 1.6);
+    final hasPortrait = MediaLibrary.of(context).contains('assets/hero.webp');
+    final size = wide
+        ? (width * .057).clamp(48.0, 78.0)
+        : AppTypeScale.hero(width);
+    final copy = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          'Halo, saya',
+          style: context.fonts.bodyLarge?.copyWith(
+            color: context.colors.secondary,
+            fontWeight: FontWeight.w700,
+          ),
         ),
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final wide = box.maxWidth >= 880 * context.scale.clamp(1, 1.6);
-            final copy = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Halo, saya',
-                  style: context.fonts.bodyLarge?.copyWith(
-                    color: context.colors.primary,
-                    fontWeight: FontWeight.w600,
-                  ),
+        const SizedBox(height: 6),
+        Semantics(
+          header: true,
+          child: Text(
+            BioConfig.name,
+            style: context.fonts.displayLarge?.copyWith(
+              fontSize: size,
+              letterSpacing: -size * .05,
+              height: 1.12,
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          AppConfig.roleLines(
+            (wide ? (width - 48).clamp(0, 1192) / 2 : width - 32) /
+                context.scale,
+          ),
+          style: context.fonts.titleLarge?.copyWith(
+            fontSize: wide ? 19 : 17,
+            height: 1.45,
+            color: context.colors.secondary,
+            letterSpacing: -.25,
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text(
+          AppConfig.intro,
+          style: context.fonts.bodyLarge?.copyWith(
+            fontSize: context.isCompact ? 16 : 18,
+            color: const Color(0xffedf4fc),
+          ),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            FilledButton(
+              onPressed: onWork,
+              child: const Text('Lihat Portofolio'),
+            ),
+            OutlinedButton(
+              onPressed: onContact,
+              child: const Text('Hubungi Saya'),
+            ),
+          ],
+        ),
+      ],
+    );
+    final photo = ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: SiteImage(
+        'assets/hero.webp',
+        BioConfig.name,
+        fallback: const AppIdentityMark(),
+      ),
+    );
+    // Posisikan pesawat di atas teks pada layar sempit.
+    final bannerHeight = wide
+        ? (width * .4).clamp(390.0, 720.0)
+        : (width * .7).clamp(165.0, 360.0);
+    return ColoredBox(
+      color: _navy,
+      child: Stack(
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: bannerHeight,
+            child: Image.asset(
+              AppConfig.flightPhoto,
+              fit: BoxFit.cover,
+              alignment: wide ? const Alignment(0, -.2) : Alignment.centerRight,
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) =>
+                  const CustomPaint(painter: AviationArt()),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: bannerHeight,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [_navy.withValues(alpha: 0), _navy],
+                  stops: [wide ? .73 : .57, 1],
                 ),
-                const SizedBox(height: 6),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    BioConfig.name,
-                    style: context.fonts.displayLarge?.copyWith(
-                      fontSize: size,
-                      letterSpacing: -size * .05,
-                      height: 1.1,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  AppConfig.publicRole,
-                  style: context.fonts.headlineSmall?.copyWith(
-                    fontSize: context.isCompact ? 21 : 26,
-                    color: context.colors.secondary,
-                    letterSpacing: -.6,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 530),
-                  child: Text(
-                    AppConfig.intro,
-                    style: context.fonts.bodyLarge?.copyWith(
-                      fontSize: context.isCompact ? 16 : 18,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 30),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    FilledButton(
-                      onPressed: onWork,
-                      child: const Text('Lihat Portofolio'),
-                    ),
-                    OutlinedButton(
-                      onPressed: onContact,
-                      child: const Text('Hubungi Saya'),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                const SocialLinks(),
-              ],
-            );
-            final visual = Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: wide ? 520 : 430),
-                child: AspectRatio(
-                  aspectRatio: 560 / 490,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                      context.isCompact ? 20 : 28,
-                    ),
-                    child: SiteImage(
-                      'assets/hero.webp',
-                      BioConfig.name,
-                      fallback: RepaintBoundary(
-                        child: CustomPaint(
-                          painter: const AviationArt(),
-                          child: Align(
-                            alignment: const Alignment(-.84, -.84),
-                            child: ExcludeSemantics(
-                              child: Text(
-                                BioConfig.initials,
-                                textScaler: TextScaler.noScaling,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: -1.4,
-                                  fontFamily: AppFonts.display,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+              ),
+            ),
+          ),
+          if (wide)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      _navy.withValues(alpha: .86),
+                      _navy.withValues(alpha: .65),
+                      _navy.withValues(alpha: hasPortrait ? .40 : 0),
+                    ],
+                    stops: const [0, .39, .62],
                   ),
                 ),
               ),
-            );
-            if (wide) {
-              return Row(
-                children: [
-                  Expanded(flex: 55, child: copy),
-                  Expanded(flex: 45, child: visual),
-                ],
-              );
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [copy, const SizedBox(height: 24), visual],
-            );
-          },
-        ),
+            ),
+          AppShell(
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: wide ? 52 : bannerHeight - 18,
+                bottom: wide ? 44 : 24,
+              ),
+              child: wide
+                  ? ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: (bannerHeight - 96).clamp(396, 624),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(child: copy),
+                          Expanded(
+                            child: hasPortrait
+                                ? SizedBox(height: 396, child: photo)
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ),
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        copy,
+                        if (hasPortrait) ...[
+                          const SizedBox(height: 20),
+                          SizedBox(height: 300, child: photo),
+                        ],
+                      ],
+                    ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class SocialLinks extends StatelessWidget {
-  const SocialLinks({super.key, this.buttons = false});
-  final bool buttons;
+class _ContactButtons extends StatelessWidget {
+  const _ContactButtons();
   @override
   Widget build(BuildContext context) {
     final links = Contacts.links();
     final cv = Contacts.cv(MediaLibrary.of(context));
     return Wrap(
-      spacing: buttons ? 12 : 4,
+      spacing: 12,
       runSpacing: 10,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final entry in links.entries)
-          if (buttons)
-            OutlinedButton(
-              onPressed: () => Contacts.open(context, entry.value),
-              child: Text(entry.key),
-            )
-          else
-            IconButton(
-              tooltip: entry.key,
-              onPressed: () => Contacts.open(context, entry.value),
-              icon: switch (entry.key) {
-                'GitHub' => const Icon(Icons.code_rounded),
-                'LinkedIn' => Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  decoration: BoxDecoration(
-                    color: context.colors.primary,
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: Text(
-                    'in',
-                    textScaler: TextScaler.noScaling,
-                    style: TextStyle(
-                      color: context.colors.onPrimary,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 17,
-                      height: 1.18,
-                    ),
-                  ),
-                ),
-                'WhatsApp' => const Icon(Icons.chat_outlined),
-                _ => const Icon(Icons.mail_outline_rounded),
-              },
-            ),
-        if (buttons && cv != null)
+          OutlinedButton(
+            onPressed: () => Contacts.open(context, entry.value),
+            child: Text(entry.key),
+          ),
+        if (cv != null)
           FilledButton(
             onPressed: () => Contacts.open(context, cv, download: true),
             child: const Text('Unduh CV'),
@@ -199,8 +217,7 @@ class Highlights extends StatelessWidget {
   const Highlights({super.key});
   @override
   Widget build(BuildContext context) {
-    final entries = [
-      (AppConfig.current.duration(DateTime.now()), 'Pengalaman profesional'),
+    const entries = [
       ('Web & Mobile', 'Pengembangan aplikasi'),
       ('Data Analytics', 'Analisis dan pelaporan'),
       ('Aviation', 'Industri penerbangan'),
@@ -218,11 +235,8 @@ class Highlights extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, box) {
               final room = box.maxWidth / context.scale;
-              final columns = room >= 930
-                  ? 4
-                  : room >= 336
-                  ? 2
-                  : 1;
+              final stacked = room < 600;
+              final columns = stacked ? 1 : entries.length;
               return Wrap(
                 runSpacing: 22,
                 children: [
@@ -230,15 +244,15 @@ class Highlights extends StatelessWidget {
                     Container(
                       width: box.maxWidth / columns,
                       padding: EdgeInsets.only(
-                        left: i % columns == 0
+                        left: stacked || i == 0
                             ? 0
-                            : columns == 4
+                            : room >= 930
                             ? 26
                             : 12,
                         right: 6,
                       ),
                       decoration: BoxDecoration(
-                        border: i % columns == 0
+                        border: stacked || i == 0
                             ? null
                             : Border(
                                 left: BorderSide(
@@ -252,7 +266,7 @@ class Highlights extends StatelessWidget {
                           Text(
                             entry.$1,
                             style: context.fonts.titleLarge?.copyWith(
-                              fontSize: columns == 4 ? 23 : 17,
+                              fontSize: room >= 930 ? 23 : 17,
                             ),
                           ),
                           const SizedBox(height: 5),
@@ -300,20 +314,18 @@ class AboutSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Saya lulusan ${AppConfig.education} ${AppConfig.school}. Di ${AppConfig.department} ${AppConfig.workplace}, saya bekerja dengan data penerbangan dan mengembangkan aplikasi untuk tim operasional.',
+            'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Sejak ${AppConfig.current.start}, saya bekerja di ${AppConfig.department} ${AppConfig.workplace}.',
             style: context.fonts.bodyLarge,
           ),
           const SizedBox(height: 16),
           Text(
-            'Saya tertarik pada pekerjaan yang dilakukan berulang kali, seperti merekap jam terbang atau mencatat pemeriksaan pesawat. Dari situ saya mencari cara agar informasi lebih mudah dicatat dan ditinjau.',
+            'Pekerjaan saya dimulai dari cara tim mencatat dan menggunakan data. Saya menerjemahkan kebutuhan itu menjadi aplikasi, misalnya untuk memantau pelatihan petugas di berbagai bandara atau memeriksa pesawat di area ramp.',
             style: context.fonts.bodyMedium,
           ),
           const SizedBox(height: 22),
-          Text(
-            'Software Engineering & Data Analytics',
-            style: context.fonts.titleLarge,
-          ),
-          Text('Industri penerbangan', style: context.fonts.bodyMedium),
+          Text(AppConfig.interests, style: context.fonts.bodyMedium),
+          const SizedBox(height: 16),
+          Text(BioConfig.location, style: context.fonts.titleLarge),
         ],
       ),
     );
@@ -341,14 +353,20 @@ class ExperienceSection extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const SizedBox.square(
-                        dimension: 38,
-                        child: SiteImage(
-                          'assets/garuda.webp',
-                          AppConfig.workplace,
-                          fallback: Icon(Icons.business_outlined),
+                      if (job == AppConfig.current)
+                        const SizedBox.square(
+                          dimension: 38,
+                          child: SiteImage(
+                            'assets/garuda.webp',
+                            AppConfig.workplace,
+                            fallback: Icon(Icons.business_outlined),
+                          ),
+                        )
+                      else
+                        const SizedBox.square(
+                          dimension: 38,
+                          child: Icon(Icons.business_outlined),
                         ),
-                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -369,7 +387,9 @@ class ExperienceSection extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(job.role, style: context.fonts.headlineSmall),
                   Text(
-                    '${job.unit} · ${job.duration(DateTime.now())}',
+                    job.until == null
+                        ? '${job.unit} · ${job.duration(DateTime.now())}'
+                        : job.unit,
                     style: context.fonts.bodyMedium,
                   ),
                   const SizedBox(height: 16),
@@ -466,7 +486,7 @@ class ContactSection extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 18),
-        const SocialLinks(buttons: true),
+        const _ContactButtons(),
       ],
     ),
   );

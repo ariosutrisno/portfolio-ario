@@ -2,7 +2,7 @@
 abstract final class BioConfig {
   static const name = 'Ario Sutrisno';
   static const email = 'sutrisnoario@gmail.com';
-  static const location = 'Bekasi, West Java';
+  static const location = 'Bekasi, Jawa Barat, Indonesia';
   static const nationality = 'Indonesia';
 
   /// Ambil inisial dari kata pertama dan terakhir.

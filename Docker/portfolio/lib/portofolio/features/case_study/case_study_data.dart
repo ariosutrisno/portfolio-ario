@@ -7,68 +7,81 @@ class CaseStudyData {
     required this.context,
     required this.role,
     required this.goal,
+    required this.steps,
     this.tools = const [],
-    this.process,
-    this.outcome,
+    this.platforms = const [],
   });
   final String slug, title, summary, context, role, goal;
-  final List<String> categories, tools;
-  final String? process, outcome;
+  final List<String> categories, tools, platforms, steps;
 }
 
 abstract final class CaseStudies {
-  static const fsms = CaseStudyData(
-    slug: 'fsms',
-    title: 'FSMS (FOO Station Management System)',
-    summary: 'Aplikasi web untuk mengelola pelatihan Ground Staff yang ditangani Garuda Indonesia di berbagai station.',
-    categories: ['Website'],
-    context: 'Administrasi pelatihan mencakup informasi dari beberapa station. Tim perlu menata informasi itu agar mudah ditelusuri.',
-    role: 'Saya mengembangkan sistem web untuk mengatur informasi pelatihan Ground Staff.',
-    goal: 'Membantu tim mengelola administrasi pelatihan lintas station.',
-  );
-  static const digitalRamp = CaseStudyData(
-    slug: 'digital-ramp-checklist',
-    title: 'Ramp Checklist Digital',
-    summary: 'Daftar periksa digital untuk mencatat dan memantau aktivitas pesawat di area ramp.',
-    categories: ['Website', 'Mobile'],
-    tools: ['Flutter', 'Laravel', 'REST API', 'MySQL'],
-    context: 'Saat pesawat berada di darat, petugas perlu mencatat pemeriksaan dan memantau aktivitas di area ramp.',
-    role: 'Saya mengembangkan aplikasi web dan mobile untuk mendukung pekerjaan petugas di area ramp.',
-    goal: 'Memudahkan petugas mencatat aktivitas saat pemeriksaan berlangsung.',
-    process: 'Saya menerjemahkan daftar periksa operasional ke dalam alur pencatatan digital.',
-  );
   static const production = CaseStudyData(
     slug: 'produksi',
-    title: 'Data Produksi Penerbangan',
-    summary:
-        'Pengolahan data produksi penerbangan untuk pemantauan dan pelaporan.',
+    title: 'Flight Production Data Reporting',
+    summary: 'Laporan produksi penerbangan berdasarkan penumpang, kargo, rute, dan jam operasional pesawat.',
     categories: ['Data Analytics'],
-    tools: ['Microsoft Excel'],
-    context: 'Tim memerlukan data produksi penerbangan yang siap dipakai dalam laporan.',
-    role: 'Saya mengolah dan menganalisis data produksi penerbangan di Excel.',
-    goal: 'Menyediakan bahan bagi tim untuk memantau produksi penerbangan.',
+    tools: ['Microsoft Excel', 'Skywise', 'Dashboard GA'],
+    context: 'Tim internal dan pihak eksternal membutuhkan data produksi yang konsisten untuk meninjau kinerja penerbangan.',
+    role: 'Saya menyiapkan dan menganalisis data produksi penerbangan.',
+    goal: 'Menyediakan laporan berkala yang dapat digunakan untuk memantau kinerja operasional.',
+    steps: [
+      'Mengumpulkan, menggabungkan, membersihkan, dan memvalidasi data penerbangan.',
+      'Mengolah data penumpang, kargo, rute, dan jam operasional pesawat.',
+      'Menyusun laporan bulanan dan triwulanan untuk kebutuhan internal dan eksternal.',
+    ],
   );
   static const cockpit = CaseStudyData(
     slug: 'cockpit',
-    title: 'Cockpit Flying Hours',
-    summary: 'Rekapitulasi jam terbang pilot untuk kebutuhan pemantauan operasional.',
+    title: 'Cockpit & Cabin Crew Productivity',
+    summary: 'Analisis produktivitas pilot dan awak kabin berdasarkan jam terbang dan jumlah kru aktif.',
     categories: ['Data Analytics'],
     tools: ['Microsoft Excel'],
-    context: 'Jam terbang pilot perlu direkap agar tim dapat meninjaunya dalam laporan.',
-    role: 'Saya mengolah catatan jam terbang dan menyusun rekap di Excel.',
-    goal: 'Mendukung peninjauan dan pelaporan jam terbang pilot.',
+    context: 'Manajemen perlu meninjau jam terbang menurut jabatan, jenis pesawat, dan periode.',
+    role: 'Saya mengolah catatan jam terbang dan menyajikan perbandingan produktivitas awak pesawat.',
+    goal: 'Membantu manajemen mengevaluasi produktivitas pilot dan awak kabin.',
+    steps: [
+      'Mengelola data jam terbang dan jumlah kru aktif.',
+      'Mengelompokkan data berdasarkan jabatan, jenis pesawat, dan periode.',
+      'Menghitung total dan rata-rata jam terbang.',
+      'Menyusun laporan dan visualisasi data untuk evaluasi manajemen.',
+    ],
   );
-  static const reporting = CaseStudyData(
-    slug: 'reporting',
-    title: 'Operational Reporting',
-    summary: 'Laporan operasional penerbangan untuk tim internal dan pihak eksternal.',
-    categories: ['Data Analytics'],
-    tools: ['Microsoft Excel', 'Microsoft Office'],
-    context: 'Pembaca di dalam dan di luar perusahaan memerlukan informasi operasional untuk kebutuhan yang berbeda.',
-    role: 'Saya menyiapkan data, menyusun laporan, dan menyajikan informasi penerbangan.',
-    goal: 'Menyampaikan informasi operasional sesuai kebutuhan pembaca.',
+  static const fsms = CaseStudyData(
+    slug: 'fsms',
+    title: 'FSMS (FOO Station Management System)',
+    summary: 'Sistem pengelolaan personel, jadwal, dan pelatihan Ground Staff di bandara domestik dan internasional.',
+    categories: ['Website'],
+    platforms: ['Web'],
+    context: 'Pelatihan petugas operasional yang ditangani Garuda Indonesia berlangsung di berbagai bandara.',
+    role: 'Saya mengembangkan aplikasi web untuk mengelola data personel dan memantau pelatihan.',
+    goal: 'Memudahkan tim mengetahui kebutuhan dan status pelatihan tiap petugas.',
+    steps: [
+      'Mengelola database personel dan lokasi bandara.',
+      'Mengatur jadwal dan kebutuhan pelatihan.',
+      'Memantau penyelesaian pelatihan tiap petugas.',
+      'Menyediakan laporan perkembangan pelatihan untuk evaluasi manajemen.',
+    ],
   );
-  static const selected = [fsms, digitalRamp, production, cockpit, reporting];
+  static const digitalRamp = CaseStudyData(
+    slug: 'digital-ramp-checklist',
+    title: 'Digital Ramp Checklist',
+    summary: 'Aplikasi web dan mobile untuk mencatat penanganan pesawat, pemeriksaan keselamatan, dan keterlambatan di area ramp.',
+    categories: ['Website', 'Mobile'],
+    platforms: ['Android', 'iOS', 'Web'],
+    tools: ['Flutter', 'Laravel', 'REST API', 'MySQL'],
+    context: 'Saat pesawat berada di darat, petugas perlu mencatat waktu aktivitas, hasil pemeriksaan, dan informasi keterlambatan.',
+    role: 'Saya mengembangkan alur pencatatan, verifikasi, dan pelaporan untuk petugas di area ramp.',
+    goal: 'Memudahkan petugas meninjau kembali riwayat penanganan pesawat.',
+    steps: [
+      'Mengelola penugasan petugas operasional.',
+      'Mencatat informasi penerbangan dan waktu pelaksanaan aktivitas.',
+      'Mendokumentasikan hasil pemeriksaan keselamatan dan informasi keterlambatan.',
+      'Mendukung verifikasi melalui tanda tangan digital.',
+      'Menghasilkan laporan PDF dan menyimpan riwayat aktivitas digital.',
+    ],
+  );
+  static const selected = [production, cockpit, fsms, digitalRamp];
   static List<String> get filters => [
     'Semua',
     ...{for (final study in selected) ...study.categories},

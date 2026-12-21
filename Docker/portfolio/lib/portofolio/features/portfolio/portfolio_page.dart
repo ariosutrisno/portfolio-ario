@@ -1,7 +1,6 @@
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/app_config.dart';
 import '../../core/design_system.dart';
 import '../../core/site.dart';
 import '../resume/cv_page.dart';
@@ -174,7 +173,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     _block(Section.work, const WorkSection()),
                     _block(Section.skills, const SkillsSection()),
                     _block(Section.contact, const ContactSection()),
-                    _footer(context),
+                    _footer(),
                   ],
                 ),
               ),
@@ -299,52 +298,19 @@ class _PortfolioPageState extends State<PortfolioPage> {
       ),
     ),
   );
-  Widget _footer(BuildContext context) => AppShell(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _footer() => AppShell(
+    child: Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            runSpacing: 18,
-            spacing: 20,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const AppIdentityMark(),
-              Text(AppConfig.publicRole, style: context.fonts.bodyMedium),
-              const SocialLinks(),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            children: [
-              for (final section in Section.values)
-                TextButton(
-                  onPressed: () => _go(section),
-                  child: Text(section.label),
-                ),
-              TextButton(onPressed: _resume, child: const Text('Resume')),
-              TextButton(onPressed: _cv, child: const Text('CV')),
-            ],
-          ),
-          const SizedBox(height: 18),
-          const Divider(),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                const AppCopyright(key: ValueKey('footer-identity')),
-                TextButton(
-                  key: const ValueKey('footer-details'),
-                  onPressed: () => _go(Section.home),
-                  child: const Text('Kembali ke atas'),
-                ),
-              ],
-            ),
+          const AppCopyright(key: ValueKey('footer-identity')),
+          TextButton(
+            key: const ValueKey('footer-details'),
+            onPressed: () => _go(Section.home),
+            child: const Text('Kembali ke atas'),
           ),
         ],
       ),

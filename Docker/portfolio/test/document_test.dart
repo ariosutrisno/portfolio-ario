@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portofolio/portofolio/app.dart';
+import 'package:portofolio/portofolio/core/app_config.dart';
 import 'package:portofolio/portofolio/core/design_system.dart';
 import 'package:portofolio/portofolio/features/resume/cv_page.dart';
 import 'package:portofolio/portofolio/features/resume/resume_page.dart';
@@ -58,7 +59,31 @@ void main() {
         expect(find.byType(BackButton), findsOneWidget);
         expect(find.text('github.com/ariosutrisno'), findsOneWidget);
         expect(find.byType(Image), findsOneWidget);
+        expect(find.text('Bekasi, Jawa Barat, Indonesia'), findsOneWidget);
+        expect(find.text('Website Portfolio'), findsOneWidget);
+        expect(find.text('LinkedIn'), findsOneWidget);
+        expect(find.text('Digital Ramp Checklist'), findsOneWidget);
+        expect(find.text('Cockpit & Cabin Crew Productivity'), findsOneWidget);
+        expect(
+          find.textContaining('Agustus 2020 – November 2020'),
+          findsOneWidget,
+        );
+        final company = find.text(AppConfig.current.company);
+        final role = find.text(AppConfig.current.role);
+        expect(
+          tester.getTopLeft(role).dy - tester.getBottomLeft(company).dy,
+          greaterThanOrEqualTo(7),
+        );
+        final body = name == 'cv'
+            ? find.text(AppConfig.current.tasks.first)
+            : find.text(AppConfig.summary);
+        expect(
+          tester.widget<Text>(body).style!.height,
+          greaterThanOrEqualTo(1.5),
+        );
         if (name == 'cv') {
+          expect(find.text('Organisasi Taekwondo'), findsOneWidget);
+          expect(find.text('SMA Sandikta'), findsOneWidget);
           final work = tester.getTopLeft(find.text('PENGALAMAN KERJA'));
           final education = tester.getTopLeft(find.text('PENDIDIKAN'));
           if (width >= 900) {
@@ -69,7 +94,8 @@ void main() {
           }
           expect(find.text('PT Alan Mediatech'), findsOneWidget);
         } else {
-          expect(find.text('Ramp Checklist Digital'), findsOneWidget);
+          expect(find.text('SMA Sandikta'), findsNothing);
+          expect(find.text('Organisasi Taekwondo'), findsNothing);
           expect(find.text('KEAHLIAN UTAMA'), findsOneWidget);
         }
         expect(tester.takeException(), isNull);

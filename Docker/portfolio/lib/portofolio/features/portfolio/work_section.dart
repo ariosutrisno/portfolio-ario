@@ -70,6 +70,7 @@ class _WorkSectionState extends State<WorkSection> {
             builder: (_, value, child) => Opacity(opacity: value, child: child),
             child: FlowGrid(
               minWidth: 328,
+              limit: 2,
               children: [
                 for (final item in items)
                   ProjectCard(item, key: ValueKey(item.slug)),

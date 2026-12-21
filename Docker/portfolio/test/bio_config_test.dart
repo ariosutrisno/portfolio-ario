@@ -7,7 +7,7 @@ void main() {
   test('public bio is configured in one place', () {
     expect(BioConfig.name, 'Ario Sutrisno');
     expect(BioConfig.email, 'sutrisnoario@gmail.com');
-    expect(BioConfig.location, 'Bekasi, West Java');
+    expect(BioConfig.location, 'Bekasi, Jawa Barat, Indonesia');
     expect(BioConfig.nationality, 'Indonesia');
   });
 
@@ -17,11 +17,35 @@ void main() {
   });
 
   test('profile links use HTTPS and contain no whitespace', () {
-    for (final link in [AppConfig.linkedInUrl, AppConfig.githubUrl]) {
+    for (final link in [
+      AppConfig.linkedInUrl,
+      AppConfig.githubUrl,
+      AppConfig.website,
+    ]) {
       final uri = Uri.parse(link);
       expect(uri.scheme, 'https');
       expect(uri.host, isNotEmpty);
       expect(link, isNot(contains(RegExp(r'\s'))));
+    }
+  });
+
+  test('riwayat magang dan pekerjaan diurutkan dari yang terbaru', () {
+    expect(AppConfig.positions.map((job) => job.period), [
+      'Januari 2023 – Sekarang',
+      'Agustus 2020 – November 2020',
+    ]);
+    expect(AppConfig.internship.role, 'Backend Developer Intern');
+    expect(
+      AppConfig.current.role,
+      'Analyst & Software Engineer (Associate Officer Control Centre)',
+    );
+  });
+
+  test('ketiga peran tampil utuh di semua lebar', () {
+    for (final width in [240.0, 360.0, 720.0]) {
+      final lines = AppConfig.roleLines(width).split('\n');
+      expect(lines.join(' | '), AppConfig.publicRole);
+      expect(lines.any((line) => line.endsWith('|')), isFalse);
     }
   });
 }

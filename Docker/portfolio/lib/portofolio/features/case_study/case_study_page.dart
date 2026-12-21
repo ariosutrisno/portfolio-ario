@@ -19,7 +19,22 @@ class ProjectCover extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: gallery.isEmpty
             ? illustration
-            : SiteImage(gallery.first, study.title, fallback: illustration),
+            : ColoredBox(
+                color: context.colors.surfaceContainerLow,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Center(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: SiteImage(
+                        gallery.first,
+                        'Tampilan ${study.title}',
+                        fallback: SizedBox.expand(child: illustration),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
       ),
     );
   }
@@ -35,9 +50,9 @@ class CaseStudyPage extends StatelessWidget {
       'Konteks': study.context,
       'Tujuan': study.goal,
       'Peran saya': study.role,
+      if (study.platforms.isNotEmpty) 'Platform': study.platforms.join(' · '),
       if (study.tools.isNotEmpty) 'Teknologi': study.tools.join(' · '),
-      if (study.process != null) 'Proses': study.process!,
-      if (study.outcome != null) 'Hasil': study.outcome!,
+      'Lingkup pekerjaan': study.steps.map((step) => '•  $step').join('\n\n'),
     };
     return Material(
       color: context.colors.surface,
@@ -136,24 +151,84 @@ class _StudyGalleryState extends State<StudyGallery> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      AspectRatio(
-        aspectRatio: 1.6,
-        child: PageView.builder(
-          controller: controller,
-          itemCount: widget.images.length,
-          onPageChanged: (value) => setState(() => current = value),
-          itemBuilder: (context, index) => SiteImage(
-            widget.images[index],
-            '${widget.title}, gambar ${index + 1}',
-            fallback: const Center(child: Icon(Icons.image_outlined)),
-          ),
+  void _openImage() {
+    final path = widget.images[current];
+    showDialog<void>(
+      context: context,
+      builder: (context) => Dialog.fullscreen(
+        backgroundColor: Colors.black,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            InteractiveViewer(
+              maxScale: 6,
+              child: Image.asset(
+                path,
+                fit: BoxFit.contain,
+                semanticLabel: widget.title,
+                errorBuilder: (_, _, _) => const Center(
+                  child: Icon(Icons.broken_image_outlined, color: Colors.white),
+                ),
+              ),
+            ),
+            Positioned(
+              top: 8,
+              right: 8,
+              child: IconButton(
+                tooltip: 'Tutup gambar',
+                autofocus: true,
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.black54,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => Navigator.pop(context),
+                icon: const Icon(Icons.close),
+              ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _slide(int index) => SiteImage(
+    widget.images[index],
+    '${widget.title}, gambar ${index + 1}',
+    fallback: const Center(child: Icon(Icons.image_outlined)),
+  );
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      // Gambar tunggal mengikuti rasio aslinya tanpa ruang kosong.
+      ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: widget.images.length == 1
+            ? _slide(0)
+            : AspectRatio(
+                aspectRatio: 1.6,
+                child: PageView.builder(
+                  controller: controller,
+                  itemCount: widget.images.length,
+                  onPageChanged: (value) => setState(() => current = value),
+                  itemBuilder: (_, index) => _slide(index),
+                ),
+              ),
+      ),
+      if (widget.images.isNotEmpty &&
+          MediaLibrary.of(context).contains(widget.images[current]))
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: _openImage,
+            icon: const Icon(Icons.zoom_in),
+            label: const Text('Perbesar gambar'),
+          ),
+        ),
       if (widget.images.length > 1)
         Wrap(
+          alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             IconButton(

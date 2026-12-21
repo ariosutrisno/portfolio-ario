@@ -12,14 +12,19 @@ class MediaLibrary extends InheritedWidget {
   static Set<String> of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<MediaLibrary>()?.assets ??
       const {};
-  static List<String> gallery(Set<String> assets, String slug) =>
-      assets
-          .where(
-            (path) =>
-                path.startsWith('assets/$slug-') && path.endsWith('.webp'),
-          )
-          .toList()
-        ..sort();
+  static List<String> gallery(Set<String> assets, String slug) {
+    final cover = 'assets/gallery/$slug.png';
+    final slides =
+        assets
+            .where(
+              (path) =>
+                  path.startsWith('assets/$slug-') && path.endsWith('.webp'),
+            )
+            .toList()
+          ..sort();
+    return [if (assets.contains(cover)) cover, ...slides];
+  }
+
   @override
   bool updateShouldNotify(MediaLibrary oldWidget) => assets != oldWidget.assets;
 }

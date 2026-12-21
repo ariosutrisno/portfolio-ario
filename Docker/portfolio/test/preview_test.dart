@@ -2,9 +2,13 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portofolio/portofolio/app.dart';
+import 'package:portofolio/portofolio/core/app_config.dart';
+import 'package:portofolio/portofolio/features/case_study/case_study_data.dart';
+import 'package:portofolio/portofolio/features/case_study/case_study_page.dart';
 
 void main() {
   for (final width in [1366, 390]) {
@@ -15,14 +19,32 @@ void main() {
         width > 400 ? 860 : 844,
       );
       addTearDown(tester.view.reset);
+      const preview = bool.fromEnvironment('PREVIEW');
+      const studies = [CaseStudies.fsms, CaseStudies.digitalRamp];
+      final manifest = await tester.runAsync(
+        () => AssetManifest.loadFromAssetBundle(rootBundle),
+      );
+      final assets = manifest!.listAssets().toSet();
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      final context = tester.element(find.byType(ScaffoldMessenger));
+      for (final path in [
+        AppConfig.flightPhoto,
+        for (final study in studies) 'assets/gallery/${study.slug}.png',
+      ]) {
+        expect(assets, contains(path));
+        await tester.runAsync(() => precacheImage(AssetImage(path), context));
+      }
       final key = GlobalKey();
       await tester.pumpWidget(
-        RepaintBoundary(key: key, child: const PortfolioApp()),
+        RepaintBoundary(
+          key: key,
+          child: PortfolioApp(assets: assets),
+        ),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      if (!const bool.fromEnvironment('PREVIEW')) return;
       Future<void> save(String suffix) async {
+        if (!preview) return;
         await tester.runAsync(() async {
           final boundary =
               key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
@@ -34,6 +56,46 @@ void main() {
         });
       }
 
+      final filter = find.byKey(const ValueKey('filter-Website'));
+      await Scrollable.ensureVisible(tester.element(filter), alignment: .2);
+      await tester.pumpAndSettle();
+      await tester.tap(filter);
+      await tester.pumpAndSettle();
+      expect(find.byType(ProjectCover), findsNWidgets(2));
+      for (final study in studies) {
+        final card = find.byKey(ValueKey(study.slug));
+        final photo = find.image(
+          AssetImage('assets/gallery/${study.slug}.png'),
+        );
+        expect(find.descendant(of: card, matching: photo), findsOneWidget);
+        await Scrollable.ensureVisible(tester.element(card), alignment: .45);
+        await tester.pumpAndSettle();
+        await save('${study.slug}-card');
+        await tester.tap(find.descendant(of: card, matching: photo));
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(of: find.byType(StudyGallery), matching: photo),
+          findsOneWidget,
+        );
+        await save('${study.slug}-detail');
+        final zoom = find.text('Perbesar gambar');
+        await tester.ensureVisible(zoom);
+        await tester.pumpAndSettle();
+        await tester.tap(zoom);
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(of: find.byType(InteractiveViewer), matching: photo),
+          findsOneWidget,
+        );
+        await tester.tap(find.byTooltip('Tutup gambar'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Tutup detail'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+      if (!preview) return;
+      Scrollable.of(tester.element(filter)).position.jumpTo(0);
+      await tester.pumpAndSettle();
       await save('hero');
       await tester.tap(find.byTooltip('Aktifkan mode gelap'));
       await tester.pumpAndSettle();
