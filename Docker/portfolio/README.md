@@ -1,6 +1,6 @@
 # Panduan konten portfolio
 
-**Versi aplikasi [`1.1.0+2`](pubspec.yaml)**
+**Versi aplikasi [`1.1.1+3`](pubspec.yaml)**
 
 Lihat [panduan di root](../../README.md) untuk instalasi, pemeriksaan, build, dan publikasi.
 
@@ -48,7 +48,7 @@ Jalankan `flutter pub get` dan mulai ulang aplikasi atau build ulang setelah men
 Tombol **Resume** dan **CV** membuka dua halaman Flutter. Keduanya tersedia di navigasi utama dan menu ponsel. Jika PDF sudah ditambahkan, ikon **Unduh CV** muncul di halaman CV.
 
 - Ubah ringkasan dan rincian proyek di `features/case_study/case_study_data.dart`. Data magang, organisasi, bahasa, dan keterampilan ada di `core/app_config.dart`. Resume menyajikan ringkasan. CV menambahkan rincian proyek, pendidikan SMA, dan pengalaman organisasi.
-- Foto bagian atas menggunakan `assets/resume.png` dan `assets/cv.png` dengan lebar acuan 1055 px. Tampilan memakai 355 px teratas untuk Resume dan 343 px teratas untuk CV. Teks dan tata letak dibuat di Flutter.
+- Ornamen header, footer, dan ikon keahlian berada di `assets/documents/`. Logo perusahaan memakai `assets/garuda-logo.png` dan `assets/alan-logo.png`. Teks, timeline pengalaman, tata letak responsif, dan grid 18 keahlian berlevel Menengah dibuat di Flutter. Ikon tambahan berasal dari Devicon (lisensi ada di `assets/documents/DEVICON-LICENSE.txt`).
 - File PNG utuh ikut dalam build. Gunakan hanya gambar yang seluruh isinya boleh dipublikasikan. Foto pengganti boleh berupa potongan horizontal dengan rasio sesuai ukuran di atas.
 
 ## Meninjau tampilan
@@ -68,5 +68,6 @@ Periksa file `%TEMP%\ario-*.png`. Uji juga di browser dengan keyboard, zoom, per
 | --- | --- | --- |
 | 17 Agustus 2026 | `1.0.0+1` | Versi awal portofolio Flutter, dipakai hingga commit kesembilan. |
 | 21 Desember 2026 | `1.1.0+2` | Pembaruan profil, Resume, CV, dan beranda. Galeri FSMS dan Digital Ramp Checklist mendukung perbesaran gambar. |
+| 22 Desember 2026 | `1.1.1+3` | Memperbarui banner GA_FLY, galeri, dan profil. Menyempurnakan desain Resume dan CV dengan logo perusahaan dan 18 keahlian berlevel Menengah. Menghapus Bun.js dan memperjelas unit kerja OCC, Line Station Management, serta Performance Station Control Center. Menampilkan versi pada footer. |
 
 [Lihat rincian perubahan per commit](../../README.md#riwayat-versi).

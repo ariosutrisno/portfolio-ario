@@ -344,7 +344,7 @@ class AboutSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Saya bergabung dengan ${AppConfig.current.company} pada ${AppConfig.current.start} dan saat ini menjabat sebagai ${AppConfig.current.role} di unit ${AppConfig.department}.',
+            'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Saya bergabung dengan ${AppConfig.current.company} pada ${AppConfig.current.start} dan saat ini menjabat sebagai ${AppConfig.current.role} di ${AppConfig.division}, bagian dari ${AppConfig.department}, khususnya ${AppConfig.team}.',
             style: context.fonts.bodyLarge,
           ),
           const SizedBox(height: 16),

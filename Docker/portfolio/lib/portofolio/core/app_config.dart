@@ -13,7 +13,9 @@ abstract final class AppConfig {
   }
 
   static const workplace = 'Garuda Indonesia';
-  static const department = 'Operation Control Center';
+  static const department = 'Operation Control Centre (OCC)';
+  static const division = 'Line Station Management';
+  static const team = 'Performance Station Control Center';
   static const education = 'Sarjana Terapan (D4) Teknik Informatika';
   static const school = 'Politeknik Negeri Jakarta';
   static const collegeYears = '2017 – 2021';
@@ -28,7 +30,7 @@ abstract final class AppConfig {
 
   static const skills = {
     'Bahasa pemrograman': ['PHP', 'Dart', 'JavaScript'],
-    'Web & backend': ['Laravel', 'Bun.js', 'REST API'],
+    'Web & backend': ['Laravel', 'REST API'],
     'Aplikasi mobile': ['Flutter', 'Pengembangan lintas platform'],
     'Database': ['MySQL', 'Perancangan dan pengelolaan database'],
     'Analisis & pelaporan': [
@@ -66,7 +68,7 @@ abstract final class AppConfig {
   static const current = Position(
     company: 'PT Garuda Indonesia (Persero) Tbk',
     role: 'Associate Operation Control Officer',
-    unit: department,
+    unit: '$department\n$division\n$team',
     year: 2023,
     month: 1,
     tasks: [
@@ -95,7 +97,7 @@ abstract final class AppConfig {
   static const intro =
       'Saya berkarier di $workplace dalam bidang pengendalian operasional penerbangan, analisis data, serta pengembangan aplikasi web dan mobile untuk mendukung digitalisasi dan efisiensi operasional perusahaan.';
   static String get summary =>
-      'Saya bergabung dengan $workplace pada ${current.start}. Di $department, saya menganalisis data penerbangan dan mengembangkan aplikasi web dan mobile. Melalui FSMS dan Digital Ramp Checklist, saya membantu tim bandara memantau pelatihan petugas dan mencatat pemeriksaan pesawat di darat.';
+      'Saya bergabung dengan $workplace pada ${current.start}. Saya bertugas di $division dalam $department, khususnya $team. Saya menganalisis data penerbangan dan mengembangkan aplikasi web dan mobile. Melalui FSMS dan Digital Ramp Checklist, saya membantu tim bandara memantau pelatihan petugas dan mencatat pemeriksaan pesawat di darat.';
   static const interests =
       'Saya tertarik pada pengembangan perangkat lunak, otomatisasi proses bisnis, analisis data, dan pemanfaatan kecerdasan buatan dalam pengembangan aplikasi.';
 }

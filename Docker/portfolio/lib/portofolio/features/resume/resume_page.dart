@@ -22,17 +22,28 @@ class ResumePage extends StatelessWidget {
           layout.section('RINGKASAN', icon: Icons.person_outline),
           layout.paragraph(AppConfig.summary),
           layout.section('PENGALAMAN', icon: Icons.work_outline),
-          layout.position(job),
-          layout.gap(18),
-          layout.paragraph(
-            'Saya menyusun laporan penerbangan untuk tim internal dan pihak eksternal. Dalam analisis produktivitas awak pesawat, saya membandingkan jam terbang berdasarkan jabatan, jenis pesawat, dan periode.',
-          ),
-          layout.gap(38),
-          layout.position(intern),
-          layout.gap(18),
-          layout.paragraph(
-            'Bersama tim Alan Fintech, saya mengembangkan fitur backend, mengelola basis data, dan membantu menghubungkan aplikasi melalui API.',
-          ),
+          layout.timeline([
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                layout.position(job),
+                layout.gap(12),
+                layout.paragraph(
+                  'Saya menyusun laporan penerbangan untuk tim internal dan pihak eksternal. Dalam analisis produktivitas awak pesawat, saya membandingkan jam terbang berdasarkan jabatan, jenis pesawat, dan periode.',
+                ),
+              ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                layout.position(intern),
+                layout.gap(12),
+                layout.paragraph(
+                  'Bersama tim Alan Fintech, saya mengembangkan fitur backend, mengelola basis data, dan membantu menghubungkan aplikasi melalui API.',
+                ),
+              ],
+            ),
+          ]),
           layout.section('PROYEK PILIHAN', icon: Icons.folder_open_outlined),
           for (final (index, project) in CaseStudies.selected.indexed) ...[
             if (index > 0) layout.gap(34),
@@ -42,14 +53,15 @@ class ResumePage extends StatelessWidget {
                 if (layoutWidth >= 300)
                   SizedBox(
                     width: layout.space(59),
-                    child: Text(
-                      (index + 1).toString().padLeft(2, '0'),
-                      style: layout.font(
-                        26,
-                        minimum: 20,
-                        height: 1.2,
-                        weight: FontWeight.w700,
-                      ),
+                    child: Icon(
+                      const [
+                        Icons.bar_chart,
+                        Icons.flight_takeoff,
+                        Icons.school_outlined,
+                        Icons.fact_check_outlined,
+                      ][index],
+                      color: layout.style.accent,
+                      size: layout.space(30),
                     ),
                   ),
                 Expanded(
@@ -70,33 +82,12 @@ class ResumePage extends StatelessWidget {
           layout.gap(10),
           layout.paragraph('${AppConfig.education}\n${AppConfig.collegeYears}'),
           layout.section('KEAHLIAN UTAMA', icon: Icons.tune),
-          for (final (index, (label, skills)) in const [
-            (
-              'Pengembangan aplikasi',
-              'PHP, Dart, JavaScript, Laravel, Bun.js, REST API, Flutter, MySQL',
-            ),
-            (
-              'Data dan pelaporan',
-              'Pengolahan, validasi, dan visualisasi data dengan Microsoft Excel. Penyusunan laporan dan presentasi dengan Word dan PowerPoint.',
-            ),
-            (
-              'Alat pengembangan',
-              'Git, GitHub, GitLab, Docker, Visual Studio Code, ChatGPT, OpenAI Codex',
-            ),
-          ].indexed) ...[
-            if (index > 0) layout.gap(20),
-            layout.heading(
-              label,
-              layout.font(20, minimum: 18, weight: FontWeight.w700),
-            ),
-            layout.gap(6),
-            layout.paragraph(skills),
-          ],
+          layout.skillGrid(),
           layout.section('KEAHLIAN INTERPERSONAL', icon: Icons.groups_outlined),
           layout.paragraph(AppConfig.softSkills.take(6).join(' · ')),
           layout.section('BAHASA', icon: Icons.translate),
           layout.paragraph(AppConfig.languages),
-          layout.gap(60),
+          layout.gap(24),
         ],
       );
     },

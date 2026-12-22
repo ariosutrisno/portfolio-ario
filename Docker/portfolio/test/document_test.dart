@@ -37,9 +37,40 @@ void main() {
         if (preview) {
           await tester.pumpWidget(const MaterialApp(home: SizedBox()));
           final context = tester.element(find.byType(ScaffoldMessenger));
-          await tester.runAsync(
-            () => precacheImage(AssetImage('assets/$name.png'), context),
-          );
+          await tester.runAsync(() async {
+            await precacheImage(
+              const AssetImage('assets/garuda-logo.png'),
+              context,
+            );
+            await precacheImage(
+              const AssetImage('assets/alan-logo.png'),
+              context,
+            );
+            for (final asset in [
+              '$name-header',
+              '$name-footer',
+              'flutter',
+              'laravel',
+              'api',
+              'mysql',
+              'excel',
+              'office',
+              'chatgpt',
+              'php',
+              'dart',
+              'javascript',
+              'git',
+              'github',
+              'gitlab',
+              'docker',
+              'vscode',
+            ]) {
+              await precacheImage(
+                AssetImage('assets/documents/$asset.png'),
+                context,
+              );
+            }
+          });
         }
         final key = GlobalKey();
         await tester.pumpWidget(
@@ -53,13 +84,21 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Ario Sutrisno'), findsOneWidget);
+        expect(find.text('ARIO\nSUTRISNO'), findsOneWidget);
         expect(find.text('Profil lengkap'), findsNothing);
         expect(find.byTooltip('Profil lengkap'), findsNothing);
         expect(find.byType(BackButton), findsOneWidget);
         expect(find.textContaining('github.com/'), findsNothing);
         expect(find.text('GITHUB'), findsNothing);
-        expect(find.byType(Image), findsOneWidget);
+        expect(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is Image &&
+                widget.image is AssetImage &&
+                (widget.image as AssetImage).assetName.endsWith('-logo.png'),
+          ),
+          width / scale >= 300 ? findsNWidgets(2) : findsNothing,
+        );
         expect(find.text('Bekasi, Jawa Barat, Indonesia'), findsOneWidget);
         expect(find.text('Portofolio'), findsOneWidget);
         for (final text in tester.widgetList<Text>(
@@ -68,10 +107,45 @@ void main() {
             matching: find.byType(Text),
           ),
         )) {
-          expect(text.style?.color, Colors.black, reason: text.data);
+          final isCvSection =
+              name == 'cv' &&
+              const {
+                'PROFIL PROFESIONAL',
+                'PENGALAMAN KERJA',
+                'PENDIDIKAN',
+                'ORGANISASI',
+                'KEAHLIAN INTERPERSONAL',
+                'BAHASA',
+                'KEAHLIAN',
+                'PROYEK PILIHAN',
+              }.contains(text.data);
+          expect(
+            text.style?.color,
+            isCvSection ? Colors.white : Colors.black,
+            reason: text.data,
+          );
         }
         expect(find.text('LinkedIn'), findsOneWidget);
         expect(find.text('Digital Ramp Checklist'), findsOneWidget);
+        expect(find.text('Menengah'), findsNWidgets(18));
+        for (final skill in [
+          'PHP',
+          'Dart',
+          'JavaScript',
+          'Git',
+          'GitHub',
+          'GitLab',
+          'Docker',
+          'Visual Studio Code',
+          'OpenAI Codex',
+          'Analisis data',
+          'Pelaporan operasional',
+        ]) {
+          expect(find.text(skill), findsOneWidget);
+        }
+        expect(find.textContaining('Bun.js'), findsNothing);
+        expect(find.text('Flutter'), findsOneWidget);
+        expect(find.text('MySQL'), findsOneWidget);
         expect(find.text('Cockpit & Cabin Crew Productivity'), findsOneWidget);
         expect(
           find.textContaining('Agustus 2020 – November 2020'),
@@ -105,11 +179,13 @@ void main() {
           expect(find.text('SMA Sandikta'), findsOneWidget);
           final work = tester.getTopLeft(find.text('PENGALAMAN KERJA'));
           final education = tester.getTopLeft(find.text('PENDIDIKAN'));
+          expect(education.dy, greaterThan(work.dy));
+          final skills = tester.getTopLeft(find.text('KEAHLIAN'));
           if (width >= 900) {
-            expect(education.dx, greaterThan(work.dx));
-            expect(education.dy, closeTo(work.dy, 1));
+            expect(skills.dx, greaterThan(education.dx));
+            expect(skills.dy, closeTo(education.dy, 1));
           } else {
-            expect(education.dy, greaterThan(work.dy));
+            expect(skills.dy, greaterThan(education.dy));
           }
           expect(find.text('PT Alan Mediatech'), findsOneWidget);
         } else {

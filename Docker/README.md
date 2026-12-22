@@ -1,6 +1,6 @@
 # Pratinjau Docker
 
-**Versi aplikasi [`1.1.0+2`](portfolio/pubspec.yaml)**
+**Versi aplikasi [`1.1.1+3`](portfolio/pubspec.yaml)**
 
 Jalankan dari root repository di CMD. Gunakan Flutter lokal dan Docker Desktop yang sudah aktif.
 
@@ -29,5 +29,6 @@ Untuk menghentikannya, jalankan `docker compose -f Docker\compose.yaml down`. Ji
 | --- | --- | --- |
 | 17 Agustus 2026 | `1.0.0+1` | Versi awal portofolio Flutter, dipakai hingga commit kesembilan. |
 | 21 Desember 2026 | `1.1.0+2` | Pembaruan profil, Resume, CV, dan beranda. Galeri FSMS dan Digital Ramp Checklist mendukung perbesaran gambar. |
+| 22 Desember 2026 | `1.1.1+3` | Memperbarui banner GA_FLY, galeri, dan profil. Menyempurnakan desain Resume dan CV dengan logo perusahaan dan 18 keahlian berlevel Menengah. Menghapus Bun.js dan memperjelas unit kerja OCC, Line Station Management, serta Performance Station Control Center. Menampilkan versi pada footer. |
 
 [Lihat rincian perubahan per commit](../README.md#riwayat-versi).

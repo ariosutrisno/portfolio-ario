@@ -29,29 +29,30 @@ class _CvContent extends StatelessWidget {
       layout.paragraph(
         'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Saya tertarik pada otomatisasi pekerjaan rutin dan pemanfaatan kecerdasan buatan dalam pengembangan aplikasi.',
       ),
-      layout.gap(52),
+      layout.gap(32),
+      _experience(),
+      layout.gap(32),
       if (layout.twoColumns)
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(flex: 56, child: _experience()),
-            SizedBox(width: layout.space(58)),
-            Expanded(flex: 44, child: _qualifications()),
+            Expanded(flex: 42, child: _education()),
+            SizedBox(width: layout.space(48)),
+            Expanded(flex: 58, child: _qualifications()),
           ],
         )
       else ...[
-        _experience(),
-        layout.gap(52),
+        _education(),
+        layout.gap(38),
         _qualifications(),
       ],
       layout.section('PROYEK PILIHAN', icon: Icons.folder_open_outlined),
       _projects(),
-      layout.gap(60),
+      layout.gap(24),
     ],
   );
 
   Widget _experience() {
-    const org = AppConfig.organization;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -60,23 +61,22 @@ class _CvContent extends StatelessWidget {
           icon: Icons.work_outline,
           first: true,
         ),
-        for (final (index, job) in AppConfig.positions.indexed) ...[
-          if (index > 0) layout.gap(38),
-          layout.position(job),
-          layout.gap(6),
-          for (final task in job.tasks) _bullet(task),
-        ],
-        layout.section('ORGANISASI', icon: Icons.event_outlined),
-        layout.title(org.name),
-        layout.gap(10),
-        layout.paragraph('${org.role} · ${org.period}'),
-        layout.gap(14),
-        layout.paragraph(org.task),
+        layout.timeline([
+          for (final job in AppConfig.positions)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                layout.position(job),
+                layout.gap(4),
+                for (final task in job.tasks) _bullet(task),
+              ],
+            ),
+        ]),
       ],
     );
   }
 
-  Widget _qualifications() => Column(
+  Widget _education() => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       layout.section('PENDIDIKAN', icon: Icons.school_outlined, first: true),
@@ -87,20 +87,26 @@ class _CvContent extends StatelessWidget {
       layout.title(AppConfig.secondarySchool),
       layout.gap(10),
       layout.paragraph(AppConfig.science),
-      layout.section('KEAHLIAN', icon: Icons.tune),
-      for (final (index, skill) in AppConfig.skills.entries.indexed) ...[
-        if (index > 0) layout.gap(24),
-        layout.heading(
-          skill.key,
-          layout.font(20, minimum: 18, weight: FontWeight.w700),
-        ),
-        layout.gap(6),
-        layout.paragraph(skill.value.join(' · ')),
-      ],
+      layout.section('ORGANISASI', icon: Icons.event_outlined),
+      layout.title(AppConfig.organization.name),
+      layout.gap(10),
+      layout.paragraph(
+        '${AppConfig.organization.role} · ${AppConfig.organization.period}',
+      ),
+      layout.gap(14),
+      layout.paragraph(AppConfig.organization.task),
       layout.section('KEAHLIAN INTERPERSONAL', icon: Icons.groups_outlined),
       layout.paragraph(AppConfig.softSkills.join(' · ')),
       layout.section('BAHASA', icon: Icons.translate),
       layout.paragraph(AppConfig.languages),
+    ],
+  );
+
+  Widget _qualifications() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      layout.section('KEAHLIAN', icon: Icons.tune, first: true),
+      layout.skillGrid(),
     ],
   );
 
