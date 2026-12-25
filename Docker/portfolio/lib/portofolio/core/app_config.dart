@@ -3,17 +3,16 @@ import 'bio_config.dart';
 abstract final class AppConfig {
   static const name = BioConfig.name;
   static const publicRole =
-      'Operation Control Officer | Data Analyst | Web & Mobile Developer';
+      'Associate Operation Control Officer | Software Engineer | Data Analyst';
   static const appTitle = '$name | $publicRole';
   // Pisahkan peran tanpa menyisakan tanda pemisah di ujung baris.
   static String roleLines(double space, {double fontSize = 18}) {
     if (space < 20 * fontSize) return publicRole.replaceAll(' | ', '\n');
-    if (space < 33 * fontSize) return publicRole.replaceFirst(' | ', '\n');
+    if (space < 36 * fontSize) return publicRole.replaceFirst(' | ', '\n');
     return publicRole;
   }
 
   static const workplace = 'Garuda Indonesia';
-  static const department = 'Operation Control Centre (OCC)';
   static const division = 'Line Station Management';
   static const team = 'Performance Station Control Center';
   static const education = 'Sarjana Terapan (D4) Teknik Informatika';
@@ -68,7 +67,7 @@ abstract final class AppConfig {
   static const current = Position(
     company: 'PT Garuda Indonesia (Persero) Tbk',
     role: 'Associate Operation Control Officer',
-    unit: '$department\n$division\n$team',
+    unit: '$team\n$division',
     year: 2023,
     month: 1,
     tasks: [
@@ -76,7 +75,7 @@ abstract final class AppConfig {
       'Membandingkan jam terbang pilot dan awak kabin untuk membantu manajemen menilai produktivitas kru.',
       'Menyusun laporan operasional untuk kebutuhan internal dan eksternal perusahaan.',
       'Mengembangkan FSMS agar tim dapat mengelola data petugas bandara, menjadwalkan pelatihan, dan memantau penyelesaiannya.',
-      'Membangun Digital Ramp Checklist untuk mencatat penanganan pesawat di darat melalui web dan perangkat seluler.',
+      'Mengembangkan Digital Ramp Checklist berbasis web dan mobile untuk mencatat kegiatan operasional pesawat di darat.',
       'Merancang dan mengelola basis data serta menghubungkan aplikasi melalui API.',
     ],
   );
@@ -95,11 +94,11 @@ abstract final class AppConfig {
   );
   static final positions = [current, internship];
   static const intro =
-      'Saya berkarier di $workplace dalam bidang pengendalian operasional penerbangan, analisis data, serta pengembangan aplikasi web dan mobile untuk mendukung digitalisasi dan efisiensi operasional perusahaan.';
+      'Saya bekerja di $workplace sejak Januari 2023. Saya mengembangkan aplikasi web dan mobile serta menganalisis data penerbangan untuk membantu kegiatan operasional dan penyusunan laporan perusahaan.';
   static String get summary =>
-      'Saya bergabung dengan $workplace pada ${current.start}. Saya bertugas di $division dalam $department, khususnya $team. Saya menganalisis data penerbangan dan mengembangkan aplikasi web dan mobile. Melalui FSMS dan Digital Ramp Checklist, saya membantu tim bandara memantau pelatihan petugas dan mencatat pemeriksaan pesawat di darat.';
+      'Saya bergabung dengan $workplace pada ${current.start}. Saya bertugas di unit $team yang merupakan bagian dari $division. Saya menganalisis data penerbangan dan mengembangkan aplikasi web dan mobile. Melalui FSMS dan Digital Ramp Checklist, saya membantu tim bandara memantau pelatihan petugas dan mencatat pemeriksaan pesawat di darat.';
   static const interests =
-      'Saya tertarik pada pengembangan perangkat lunak, otomatisasi proses bisnis, analisis data, dan pemanfaatan kecerdasan buatan dalam pengembangan aplikasi.';
+      'Saya memiliki minat dalam pengembangan perangkat lunak, analisis data, dan otomatisasi pekerjaan melalui pemanfaatan teknologi.';
 }
 
 class Position {

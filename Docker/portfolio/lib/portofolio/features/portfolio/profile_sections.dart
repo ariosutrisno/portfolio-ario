@@ -318,6 +318,7 @@ class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
   @override
   Widget build(BuildContext context) {
+    const emphasis = TextStyle(fontWeight: FontWeight.w700);
     final hasPhoto = MediaLibrary.of(context).contains('assets/about.webp');
     return SectionSplit(
       Column(
@@ -344,20 +345,35 @@ class AboutSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Saya bergabung dengan ${AppConfig.current.company} pada ${AppConfig.current.start} dan saat ini menjabat sebagai ${AppConfig.current.role} di ${AppConfig.division}, bagian dari ${AppConfig.department}, khususnya ${AppConfig.team}.',
+            'Saya lulusan ${AppConfig.education} dari ${AppConfig.school}. Sejak ${AppConfig.current.start}, saya bekerja di ${AppConfig.current.company}.',
             style: context.fonts.bodyLarge,
           ),
           const SizedBox(height: 16),
-          Text(
-            'Saya mengolah data operasional penerbangan, menganalisis produktivitas pilot dan awak kabin, serta mengembangkan aplikasi web dan mobile.',
+          Text.rich(
+            TextSpan(
+              children: [
+                const TextSpan(text: 'Saat ini, saya menjabat sebagai '),
+                TextSpan(text: AppConfig.current.role, style: emphasis),
+                const TextSpan(text: ' di unit '),
+                const TextSpan(text: AppConfig.team, style: emphasis),
+                const TextSpan(text: ' yang merupakan bagian dari '),
+                const TextSpan(text: AppConfig.division, style: emphasis),
+                const TextSpan(text: '.'),
+              ],
+            ),
             style: context.fonts.bodyMedium,
           ),
           const SizedBox(height: 16),
           Text(
-            'Saya mempelajari cara kerja tim di bandara, lalu menerjemahkan kebutuhan mereka menjadi aplikasi untuk memantau pelatihan petugas dan mencatat pemeriksaan pesawat di darat. Catatan digital ini membantu tim memeriksa keakuratan data dan menyusun laporan untuk pengambilan keputusan.',
+            'Dalam pekerjaan sehari-hari, saya mengolah dan menganalisis data penerbangan, termasuk jumlah penumpang, volume kargo, rute penerbangan, serta jam terbang pilot dan awak kabin. Saya juga menyusun laporan untuk kebutuhan internal dan eksternal perusahaan.',
             style: context.fonts.bodyMedium,
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 16),
+          Text(
+            'Selain itu, saya mengembangkan aplikasi web dan mobile untuk mengelola pelatihan petugas bandara serta mencatat dan memantau kegiatan operasional pesawat selama berada di darat.',
+            style: context.fonts.bodyMedium,
+          ),
+          const SizedBox(height: 16),
           Text(AppConfig.interests, style: context.fonts.bodyMedium),
           const SizedBox(height: 16),
           Text(BioConfig.location, style: context.fonts.titleLarge),

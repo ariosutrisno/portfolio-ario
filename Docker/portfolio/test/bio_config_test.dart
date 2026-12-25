@@ -36,16 +36,12 @@ void main() {
     ]);
     expect(AppConfig.internship.role, 'Backend Developer Intern');
     expect(AppConfig.current.role, 'Associate Operation Control Officer');
-    expect(AppConfig.department, 'Operation Control Centre (OCC)');
     expect(AppConfig.division, 'Line Station Management');
     expect(AppConfig.team, 'Performance Station Control Center');
-    expect(
-      AppConfig.current.unit,
-      '${AppConfig.department}\n${AppConfig.division}\n${AppConfig.team}',
-    );
+    expect(AppConfig.current.unit, '${AppConfig.team}\n${AppConfig.division}');
     expect(
       AppConfig.publicRole,
-      'Operation Control Officer | Data Analyst | Web & Mobile Developer',
+      'Associate Operation Control Officer | Software Engineer | Data Analyst',
     );
   });
 
