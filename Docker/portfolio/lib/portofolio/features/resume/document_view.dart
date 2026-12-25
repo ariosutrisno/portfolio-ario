@@ -237,12 +237,34 @@ class DocumentLayout {
         documentName,
       ],
     );
-    final artwork = Image.asset(
-      'assets/documents/${style.name}-header.png',
+    // Baurkan langit dengan latar putih di sisi teks.
+    final photo = Image.asset(
+      'assets/documents/wing-clouds.png',
       width: double.infinity,
       fit: BoxFit.fitWidth,
-      alignment: Alignment.topRight,
       excludeFromSemantics: true,
+    );
+    final artwork = ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (bounds) => const LinearGradient(
+        colors: [Colors.transparent, Colors.white],
+        stops: [0, .32],
+      ).createShader(bounds),
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (bounds) => LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            if (cv && wide) Colors.transparent,
+            Colors.white,
+            Colors.white,
+            Colors.transparent,
+          ],
+          stops: [if (cv && wide) 0, cv && wide ? .13 : 0, .7, 1],
+        ).createShader(bounds),
+        child: photo,
+      ),
     );
     final contacts = [
       Row(
@@ -276,7 +298,7 @@ class DocumentLayout {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        gap(26),
+        if (wide || !showArtwork) gap(26),
         if (wide)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,10 +312,7 @@ class DocumentLayout {
                     if (cv) ...[documentLabel, gap(16)],
                     Transform.translate(
                       offset: Offset(margin, cv ? 0 : -space(26)),
-                      child: SizedBox(
-                        width: innerWidth * (cv ? .34 : .44),
-                        child: artwork,
-                      ),
+                      child: SizedBox(width: innerWidth * .44, child: artwork),
                     ),
                   ],
                 ),
@@ -302,9 +321,22 @@ class DocumentLayout {
           )
         else ...[
           if (showArtwork)
-            Align(
-              alignment: Alignment.centerRight,
-              child: SizedBox(width: innerWidth * .46, child: artwork),
+            SizedBox(
+              height: available / 2,
+              child: OverflowBox(
+                minWidth: available,
+                maxWidth: available,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (bounds) => const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.white, Colors.transparent],
+                    stops: [.76, 1],
+                  ).createShader(bounds),
+                  child: photo,
+                ),
+              ),
             ),
           identity,
         ],

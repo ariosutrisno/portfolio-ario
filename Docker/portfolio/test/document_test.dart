@@ -47,7 +47,7 @@ void main() {
               context,
             );
             for (final asset in [
-              '$name-header',
+              'wing-clouds',
               '$name-footer',
               'flutter',
               'laravel',

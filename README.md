@@ -1,6 +1,6 @@
 # Portofolio Ario Sutrisno
 
-**Versi aplikasi [`1.1.2+4`](Docker/portfolio/pubspec.yaml)**
+**Versi aplikasi [`1.1.3+5`](Docker/portfolio/pubspec.yaml)**
 
 Aplikasi Flutter Web satu halaman tentang pengembangan aplikasi dan analisis data penerbangan. Data disimpan dalam Dart. Tidak ada server aplikasi, akun, formulir, atau database. Docker hanya menyajikan hasil build statis.
 
@@ -77,3 +77,4 @@ Branch `main` dimulai pada 17 Agustus 2026. Sembilan commit pertama memakai `1.0
 | 2026-12-21 | `1.1.0+2` | [`0580703`](https://github.com/ariosutrisno/portfolio-ario/commit/0580703da6e3268d75971313989440ad0e993492) | Memperbarui profil, Resume, dan CV, menambahkan galeri FSMS dan Digital Ramp Checklist dengan fitur perbesar, serta merapikan beranda dan footer. |
 | 2026-12-22 | `1.1.1+3` | [`01f2825`](https://github.com/ariosutrisno/portfolio-ario/commit/01f28253e366ae521baa6231f51e72ebecda7ae1) | Memperbarui banner GA_FLY, galeri, dan profil. Menyempurnakan desain Resume dan CV dengan logo perusahaan dan 18 keahlian berlevel Menengah. Menghapus Bun.js dan memperjelas unit kerja OCC, Line Station Management, serta Performance Station Control Center. Menampilkan versi pada footer. |
 | 2026-12-25 | `1.1.2+4` | [`cc86cb5`](https://github.com/ariosutrisno/portfolio-ario/commit/cc86cb5d549e7c5643e3258705af6a2d82178a0d) | Memperbarui judul beranda dan profil serta menyelaraskan jabatan dan unit kerja di website, Resume, dan CV. |
+| 2026-12-25 | `1.1.3+5` | Lokal | Memperbarui deskripsi beranda tentang transformasi digital dan efisiensi operasional. Menambahkan gambar sayap pesawat di atas awan pada header Resume dan CV. |

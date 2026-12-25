@@ -94,7 +94,7 @@ abstract final class AppConfig {
   );
   static final positions = [current, internship];
   static const intro =
-      'Saya bekerja di $workplace sejak Januari 2023. Saya mengembangkan aplikasi web dan mobile serta menganalisis data penerbangan untuk membantu kegiatan operasional dan penyusunan laporan perusahaan.';
+      'Saya bergabung dengan $workplace pada Januari 2023. Saya mengembangkan aplikasi web dan mobile serta menganalisis data penerbangan untuk mendukung transformasi digital dan meningkatkan efisiensi operasional perusahaan.';
   static String get summary =>
       'Saya bergabung dengan $workplace pada ${current.start}. Saya bertugas di unit $team yang merupakan bagian dari $division. Saya menganalisis data penerbangan dan mengembangkan aplikasi web dan mobile. Melalui FSMS dan Digital Ramp Checklist, saya membantu tim bandara memantau pelatihan petugas dan mencatat pemeriksaan pesawat di darat.';
   static const interests =
